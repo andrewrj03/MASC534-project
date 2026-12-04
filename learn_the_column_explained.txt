@@ -1,0 +1,908 @@
+SEM-TWIN – "LEARN THE COLUMN" TAB
+Plain-language physics, every symbol defined, and the numbers checked
+=====================================================================
+
+Draft for proofreading – 25 November 2026
+
+HOW TO READ THIS DOCUMENT
+-------------------------
+The tab has one page per component, in the order the electrons meet them, from the gun at the top to the
+sample and vacuum system at the bottom. Each section below follows the same pattern:
+
+  1. What it does     – the job of the component, in everyday words.
+  2. The physics      – why it works, still in plain words.
+  3. Equations        – every equation shown on the page, followed by a table of what each symbol means,
+                        its unit, and the value the page starts with.
+  4. Worked example   – the numbers the page shows when you first open it, calculated step by step, so you
+                        can check them with a calculator.
+  5. Cross-check      – where each input value comes from, how the result compares with the literature, and
+                        any weakness we found.
+
+Numbers in square brackets, e.g. [8], refer to the reference list at the end (the same numbering as the
+README). All worked examples were produced with the code itself (semtwin/components.py, semtwin/optics.py and
+the Monte Carlo engine) at the page's default slider positions, and rounded for reading.
+
+A note on units: electron-volt (eV) is the energy an electron gains crossing 1 volt; 1 eV = 1.602 × 10⁻¹⁹ J.
+"kV" is the accelerating voltage; an electron accelerated through 20 kV has 20 keV of kinetic energy.
+
+Physical constants used everywhere (CODATA 2018):
+  e    = 1.602 176 634 × 10⁻¹⁹ C          elementary charge
+  m₀   = 9.109 383 7 × 10⁻³¹ kg           electron rest mass
+  c    = 2.997 924 58 × 10⁸ m/s           speed of light
+  h    = 6.626 070 15 × 10⁻³⁴ J s         Planck constant
+  k_B  = 1.380 649 × 10⁻²³ J/K = 8.617 333 × 10⁻⁵ eV/K   Boltzmann constant
+  ε₀   = 8.854 187 8 × 10⁻¹² F/m          permittivity of vacuum
+  μ₀   = 1.256 637 06 × 10⁻⁶ T m/A        permeability of vacuum
+  m₀c² = 510 998.95 eV                    electron rest energy
+  A₀   = 1.201 73 × 10⁶ A m⁻² K⁻²         universal Richardson constant
+
+
+WHY SOME PAGES SAID "TUNGSTEN" AND OTHERS "FEG" (question 1)
+--------------------------------------------------------------
+This was an inconsistency, not a deliberate choice. The source menu on the Electron gun page simply opened on
+the first item in its list, which happens to be the tungsten hairpin (listed first because it is the oldest and
+simplest source). Every other page – condenser lenses, aperture, objective lens, the sample set-up and the
+imaging planner – opens on the Schottky field-emission gun (FEG), because that is the source of the modern
+instruments the project is calibrated on (Thermo Fisher Apreo 2 and Helios) and of your own Helios.
+
+Fixed: the gun page now also opens on the Schottky FEG. All four sources stay selectable on every page.
+
+A second, smaller inconsistency was found while checking: the gun and condenser pages quoted a "typical
+brightness at 20 kV" of 1 × 10¹² A m⁻² sr⁻¹ for the Schottky source, while the aperture and objective pages
+and the planner used 2 × 10¹² (they scale a calibrated value of 2.5 × 10¹² at 25 kV). All pages now use the
+same reduced brightness per source (see Section 1, cross-check).
+
+
+=====================================================================
+1. ELECTRON GUN
+=====================================================================
+
+What it does
+  The gun is where the electrons come from. A pointed or heated cathode releases electrons; a nearby electrode
+  (the Wehnelt cap in a thermionic gun, the extractor in a field-emission gun) shapes the emission; and the
+  strong accelerating field squeezes the electrons through a narrow waist, the "crossover". The crossover acts
+  as the source that all the lenses below shrink onto the sample.
+
+  Two properties decide how good a gun is:
+  • Brightness B – how much current comes out of a small area into a small cone of angles. The lenses cannot
+    increase it, so it sets how much current you can put into a small probe.
+  • Energy spread ΔE – how much the electron energies differ from each other. Lenses focus slower electrons
+    more strongly, so a large ΔE blurs the probe (chromatic aberration, Section 8).
+
+The physics
+  Inside a metal, the electrons are held in by an energy barrier at the surface, the work function W (a few eV).
+  There are three ways to get them out:
+  • Thermionic emission (tungsten, LaB₆): heat the cathode until some electrons have enough thermal energy to
+    jump over the barrier. More heat gives more current, but also a larger energy spread and a shorter life.
+  • Schottky emission (ZrO/W): a strong electric field at the tip lowers the barrier a little, so a warm (not
+    white-hot) tip already emits plenty of electrons. This is the source in most modern SEMs.
+  • Cold field emission (W): the tip is so sharp that the field at its surface makes the barrier very thin, and
+    electrons tunnel straight through it at room temperature. Smallest energy spread, highest brightness, but it
+    needs an extremely good vacuum.
+
+Equations
+
+  (1.1) Richardson–Dushman law (thermionic and Schottky emission)
+        J_th = λ_R · A₀ · T² · exp(−W / k_B T)
+
+        J_th  current density leaving the cathode surface            A/m² (page shows A/cm²)
+        λ_R   material correction factor (1 for an ideal metal)        –      W 0.5, LaB₆ 0.24, Schottky 0.5
+        A₀    universal Richardson constant                            A m⁻² K⁻²   1.20173 × 10⁶
+        T     cathode temperature                                      K      W 2700, LaB₆ 1800, Schottky 1800
+        W     work function (barrier height); for Schottky the
+              lowered value W − ΔW is used                             eV     W 4.5, LaB₆ 2.4, ZrO/W 2.8
+        k_B   Boltzmann constant                                       eV/K   8.617 × 10⁻⁵
+
+  (1.2) Schottky barrier lowering
+        ΔW = √( e³ F / 4π ε₀ )      (the page evaluates √(eF/4πε₀) in volts, which is ΔW in eV)
+
+        ΔW    reduction of the barrier by the applied field            eV
+        F     electric field at the emitter surface                    V/m    default 1 V/nm = 10⁹ V/m (Schottky)
+        e, ε₀ elementary charge, vacuum permittivity                   see constants
+
+  (1.3) Fowler–Nordheim law (cold field emission, elementary form)
+        J_FN = (a F² / W) · exp(−b W^(3/2) / F)
+
+        J_FN  tunnelling current density                               A/m²
+        a     first Fowler–Nordheim constant                           A eV V⁻²   1.541 434 × 10⁻⁶
+        b     second Fowler–Nordheim constant                          eV^(−3/2) V m⁻¹   6.830 890 × 10⁹
+        F     field at the tip                                         V/m    default 5 V/nm
+        W     work function of the tip                                 eV     default 4.5
+
+  (1.4) Langmuir brightness limit
+        β_max = (J / π) · (1 + eV / k_B T)
+
+        β_max highest brightness the gun can reach (on the axis)       A m⁻² sr⁻¹
+        J     current density from (1.1)                               A/m²
+        V     accelerating voltage                                     V      default 20 kV
+        eV/k_BT  beam energy divided by the thermal energy (in eV
+              units this is V / (k_B T / e))                           –
+
+  (1.5) Thermal energy spread
+        ΔE_thermal ≈ 2.45 k_B T
+
+        ΔE_thermal  width (FWHM) of the energy distribution of the emitted electrons, from temperature alone   eV
+
+Worked example (page default: Schottky FEG, T = 1800 K, W = 2.8 eV, F = 1 V/nm, 20 kV)
+  k_B T             = 8.617 × 10⁻⁵ × 1800                        = 0.1551 eV
+  ΔW                = √(1.602 × 10⁻¹⁹ × 10⁹ / (4π × 8.854 × 10⁻¹²)) = 1.200 eV
+  W − ΔW            = 2.8 − 1.200                                = 1.600 eV          ← "Effective barrier"
+  exp(−1.600/0.1551)                                              = 3.31 × 10⁻⁵
+  λ_R A₀ T²         = 0.5 × 1.20173 × 10⁶ × 1800²                 = 1.947 × 10¹² A/m²
+  J                 = 1.947 × 10¹² × 3.31 × 10⁻⁵                  = 6.45 × 10⁷ A/m² = 6 449 A/cm²
+  eV/k_BT           = 20 000 / 0.1551                             = 1.289 × 10⁵
+  β_max             = 6.45 × 10⁷ × (1 + 1.289 × 10⁵) / π          = 2.65 × 10¹² A m⁻² sr⁻¹
+  ΔE_thermal        = 2.45 × 0.1551                               = 0.38 eV
+
+  Other sources, same page:
+  Tungsten hairpin (2700 K, 4.5 eV, no field):  J = 1.75 A/cm²,  β_max = 4.8 × 10⁸ A m⁻² sr⁻¹,  ΔE = 0.57 eV
+  Cold FEG (4.5 eV, 5 V/nm): exponent bW^1.5/F = 13.04,  J = 1.86 × 10⁷ A/m² = 1 857 A/cm²
+
+Cross-check
+  • Brightness. The calculated Langmuir limit for the Schottky source (2.65 × 10¹²) agrees with the value the
+    page now quotes as "typical measured" (2 × 10¹² at 20 kV, i.e. a reduced brightness of
+    1 × 10⁸ A m⁻² sr⁻¹ V⁻¹). Van Veen et al. measured a maximum reduced brightness of 2 × 10⁸ for a ZrO/W
+    Schottky emitter [50], so our value is realistic and slightly conservative.
+  • Schottky current density. 6.5 × 10⁷ A/m² lies in the Schottky operating region of Swanson & Schwind's
+    review (of order 10⁷–10⁸ A/m²) [51].
+  • Cold FEG current density – a weakness. The elementary Fowler–Nordheim formula used here leaves out the
+    image-charge correction to the barrier, and it underestimates real cold-field-emission current densities,
+    which are of order 10⁹ A/m² [51]. The page's 1.9 × 10⁷ A/m² should be read as a lower bound; the shape of
+    the curve (very steep rise with field) is right. Possible improvement: use the Murphy–Good form with the
+    Schottky–Nordheim barrier function.
+  • Energy spread. The thermal value (0.38 eV) is smaller than the measured 0.6–0.8 eV of a Schottky source,
+    because electron–electron repulsion in the gun (Boersch effect) broadens it; the page notes this and the
+    rest of the program uses the measured value (0.7 eV).
+  • Input values (T, W, λ_R, source size, life, vacuum): typical values from Goldstein et al., Table 2.1 [8] and
+    Reimer, Ch. 2 [19]. Equations: Dushman 1923 [46], Fowler & Nordheim 1928 [47], Langmuir 1937 [49].
+
+
+=====================================================================
+2. ANODE (ACCELERATOR)
+=====================================================================
+
+What it does
+  The anode is a plate with a hole, held at ground while the cathode sits at −V. Every electron that falls
+  through this voltage gains the energy eV and flies through the hole into the column. This voltage is the
+  "kV" you set on the microscope.
+
+The physics
+  At SEM voltages the electrons are fast: at 20 kV they travel at about 27 % of the speed of light. At such
+  speeds the electron's effective mass grows a little (relativity), so classical formulas start to be off by a
+  few percent. The correction grows smoothly with voltage – there is no sudden threshold. It changes three
+  things the rest of the column depends on: the electron's speed, its wavelength, and how hard it is to bend in
+  a lens (through the "corrected voltage" V*).
+
+  Wavelength is not what limits SEM resolution: at 20 kV the wavelength is only 8.6 pm, but the probe is about
+  a nanometre because lens aberrations and the spreading of the beam inside the sample are much larger
+  (Sections 8 and 12).
+
+Equations
+  (2.1) γ = 1 + eV / m₀c²
+  (2.2) v/c = √(1 − 1/γ²)
+  (2.3) V* = V (1 + eV / 2 m₀c²)
+  (2.4) λ = h / √(2 m₀ e V*)
+  (2.5) classical speed, for comparison:  v_classical / c = √(2eV/m₀) / c
+
+        V      accelerating voltage                                     V      default 20 kV
+        γ      Lorentz factor: total energy / rest energy               –
+        v      electron speed                                           m/s
+        c      speed of light                                           m/s
+        eV     kinetic energy gained                                    eV (or J)
+        m₀c²   electron rest energy                                     eV     510 999
+        V*     relativistically corrected voltage, used in the
+               wavelength and in every lens formula                     V
+        λ      de Broglie wavelength of the electron                    m (page shows pm = 10⁻¹² m)
+        h      Planck constant                                          J s
+        m₀, e  electron rest mass and charge                            kg, C
+
+Worked example (20 kV)
+  eV/m₀c²   = 20 000 / 510 999                  = 0.03914
+  γ         = 1.03914                                     ← "γ"
+  v/c       = √(1 − 1/1.03914²)                 = 0.27187 ← "v/c"
+  V*        = 20 000 × (1 + 0.03914/2)          = 20 391 V
+  λ         = 6.626×10⁻³⁴ / √(2 × 9.109×10⁻³¹ × 1.602×10⁻¹⁹ × 20 391) = 8.589 × 10⁻¹² m = 8.589 pm
+  classical v/c = 0.27978, i.e. +2.91 % too fast   ← "Non-relativistic v/c error"
+
+Cross-check
+  • At 100 kV the same code gives λ = 3.70 pm, identical to the relativistic value in Table 1.2 of Williams &
+    Carter [31]. The classical error grows from +0.1 % (1 kV) to +4.4 % (30 kV) in speed and from +0.05 % to
+    +1.5 % in wavelength; it reaches about 5 % in wavelength at 100 kV, where Williams & Carter say it can no
+    longer be ignored.
+  • Equations: Reimer, Ch. 2 [19]; Williams & Carter, Ch. 1 [31].
+
+
+=====================================================================
+3–4. CONDENSER LENSES 1 AND 2
+=====================================================================
+
+What they do
+  The two condenser lenses shrink (demagnify) the image of the source, one after the other. Turning up the
+  first condenser (C1) makes the probe smaller but lets less current through, because more of the beam is
+  stopped by the aperture further down – on most SEMs this is the "spot size" control. C2 shrinks the
+  crossover further and, together with C1, sets the balance between probe current and probe size and the angle
+  at which the beam enters the objective lens.
+
+The physics
+  A magnetic lens is a coil of wire inside an iron casing. The iron concentrates the coil's magnetic field into a
+  short gap around the beam. An electron travelling slightly off the axis feels the Lorentz force F = −e (v × B):
+  this makes it spiral around the axis (so the image rotates when you change focus) and at the same time pulls it
+  towards the axis, which is focusing.
+
+  In simple terms: a stronger field focuses more strongly; faster (higher-kV) electrons are harder to bend; and
+  a magnetic lens always rotates the image as well as focusing it. Because the focusing strength goes as
+  (coil current)² / voltage, doubling the kV only needs √2 ≈ 1.41 times more coil current to keep the same
+  focus.
+
+  To calculate a real lens, the field along the axis is approximated by Glaser's bell-shaped curve, for which the
+  electron paths can be solved exactly [48]. A simpler "weak-lens" formula is also shown; it is accurate only
+  while the lens is weak.
+
+Equations
+  (3.1) Glaser field:           B(z) = B₀ / (1 + (z/a)²)
+  (3.2) Peak field:             B₀ = μ₀ N I / (π a)
+  (3.3) Lens strength:          k² = e B₀² a² / (8 m₀ V*)
+  (3.4) Exact focal length:     f = a / sin(π / √(1 + k²))
+  (3.5) Weak-lens focal length: 1/f = (e / 8 m₀ V*) ∫B² dz = e μ₀² (N I)² / (16 π m₀ a V*)
+  (3.6) Image rotation:         θ_rot = √(e / 8 m₀ V*) · μ₀ N I
+  (3.7) Thin-lens imaging:      1/u + 1/v = 1/f,  magnification M = v/u
+  (3.8) Probe current (brightness conservation): I = (π²/4) B d² α²
+
+        z      distance along the axis from the lens centre             m
+        B(z)   magnetic field on the axis                               T
+        B₀     peak field at the lens centre                            T
+        a      half-width of the field (pole-piece half-gap)            m      default 5 mm
+        N I    lens excitation: turns × current ("ampere-turns")        A-turns  C1 1200, C2 900
+        μ₀     permeability of vacuum                                   T m/A
+        k²     dimensionless lens strength (weak lens: k² ≪ 1)          –
+        f      focal length                                             m
+        V*     relativistically corrected voltage, Eq. (2.3)            V      default 20 kV → 20 391 V
+        θ_rot  rotation of the image                                    rad (page shows degrees)
+        u, v   object and image distances of a lens                     m
+        M      magnification of one lens (< 1 = demagnification)        –
+        I      probe current                                            A
+        B      brightness of the source at this voltage                 A m⁻² sr⁻¹
+        d      probe diameter                                           m
+        α      convergence semi-angle of the probe                      rad    page uses 10 mrad
+
+  Column geometry assumed by the ray trace (illustrative, not a specific instrument): source at 0, C1 at
+  100 mm, C2 at 200 mm, objective at 300 mm with a working distance of 8 mm; source size from Section 1
+  (Schottky: 20 nm).
+
+Worked example (C1 page default: 20 kV, C1 = 1200 A-t, C2 = 900 A-t, a = 5 mm, Schottky)
+  C1:  B₀ = 1.2566×10⁻⁶ × 1200 / (π × 0.005)            = 96.0 mT
+       k² = 1.602×10⁻¹⁹ × 0.096² × 0.005² / (8 × 9.109×10⁻³¹ × 20 391)   = 0.248
+       f  = 0.005 / sin(π / √1.248) = 0.005 / sin(2.812 rad)              = 15.44 mm   ← exact
+       f_weak                                                            = 12.81 mm   (17 % too short)
+       θ_rot                                                             = 90°
+  C2:  B₀ = 72.0 mT, k² = 0.140, f = 25.31 mm (weak-lens 22.78 mm, 10 % short), θ_rot = 67°
+  Ray trace: C1 images the source at 118.3 mm (M₁ = 0.183); C2 images that crossover at 236.7 mm
+       (M₂ = 0.448); the objective images it onto the sample (M₃ = 8 mm / 63.3 mm = 0.126).
+       Total M = 0.183 × 0.448 × 0.126 = 0.0103 → demagnification 97×
+       Geometric probe = 20 nm × 0.0103 = 0.21 nm
+       Probe current at α = 10 mrad: I = (π²/4) × 2×10¹² × (0.21×10⁻⁹)² × (0.01)² = 0.021 nA
+
+Cross-check
+  • The exact and weak-lens focal lengths agree when k² is small and separate as the lens gets strong, as
+    expected (the page's lower graph). Exact Glaser solution: Glaser 1941 [48]; weak-lens integral and rotation:
+    Hawkes & Kasper [20].
+  • The ray trace is a teaching sketch. The 0.21 nm geometric probe is the shrunk source only; the real probe
+    is larger once aberrations and diffraction are added (Section 8).
+  • The excitation range (300–3000 A-t) and pole-piece size are typical of SEM condensers but not taken from a
+    specific instrument.
+
+
+=====================================================================
+5. BEAM-LIMITING APERTURE
+=====================================================================
+
+What it does
+  A thin metal disc with a precise hole (typically 10–100 µm) lets only the central part of the beam through.
+  The size of the hole sets the beam's convergence angle α at the sample. That one number controls three things:
+  how much current reaches the sample, how sharp the probe can be, and how deep the image stays in focus.
+
+The physics
+  Electrons passing the edge of the hole converge on the sample at a half-angle α. A wider cone (larger
+  aperture) carries more current, because the current into a spot of given size grows with the cone's solid
+  angle (α²). But a wide cone also goes out of focus quickly above and below the best-focus plane, so the depth
+  of field shrinks. A narrow cone stays sharp over a large height range – that is why small apertures are used
+  for rough samples such as fracture surfaces and powders.
+
+Equations
+  (5.1) α = r_ap / D
+  (5.2) I_p = (π²/4) · B · d² · α²
+  (5.3) D_field = δ / α
+
+        α       convergence semi-angle at the sample                    rad (page shows mrad)
+        r_ap    aperture radius (half the diameter on the slider)       m      default 15 µm (30 µm hole)
+        D       distance from aperture to sample                        m      default 15 mm
+        I_p     current into a probe of diameter d                      A
+        B       source brightness at this voltage                       A m⁻² sr⁻¹   Schottky at 15 kV: 1.5 × 10¹²
+        d       probe diameter used for the current                     m      fixed at 5 nm
+        D_field depth of field                                          m (page shows µm)
+        δ       largest blur you accept – set to one pixel              m      default 10 nm
+
+  The page also shows the probe diameter at 100 pA from the full formula of Section 8.
+
+Worked example (30 µm hole, 15 mm, 10 nm blur, Schottky, 15 kV)
+  α        = 15 µm / 15 mm                                       = 1.00 mrad
+  D_field  = 10 nm / 0.001                                       = 10.0 µm
+  B        = 2.5×10¹² × 15/25                                    = 1.5 × 10¹² A m⁻² sr⁻¹
+  I_p      = (π²/4) × 1.5×10¹² × (5×10⁻⁹)² × (10⁻³)²             = 0.0925 nA = 93 pA
+  Probe at 100 pA and α = 1 mrad: 9.0 nm (source term 5.2 nm, diffraction 5.4 nm – the cone is too narrow
+  for a fine probe; compare the ~0.7 nm probe at the best angle in Section 8).
+
+  Trade-off at other aperture sizes (same settings):
+     10 µm: α 0.33 mrad, depth of field 30 µm, current 0.01 nA
+    100 µm: α 3.3 mrad,  depth of field 3 µm,  current 1.0 nA
+
+Cross-check
+  • α = r/D is the simple geometric angle; in a real column the lenses between the aperture and the sample
+    change it, so the true α is not exactly r/D. Typical SEM values (a few mrad) are consistent with this.
+  • Depth of field formula: Goldstein et al., Ch. 5 [8]. Brightness conservation: Reimer, Ch. 2 [19].
+    Brightness: calibrated to the Apreo 2 datasheet [34] (reduced brightness 1 × 10⁸, cf. [50]).
+
+
+=====================================================================
+6. STIGMATOR
+=====================================================================
+
+What it does
+  Ideally the objective lens focuses the beam to a single round point. Small imperfections – pole pieces not
+  perfectly round, uneven magnetic material, a dirty aperture, charging – make the lens focus more strongly in
+  one direction than in the perpendicular one. This defect is called astigmatism. The stigmator is a ring of
+  small coils that adds a weak, adjustable field to cancel it.
+
+The physics
+  With astigmatism there is no single focus: the beam forms two short line foci at right angles to each other, a
+  small distance ΔF apart along the axis. Half-way between them the spot is round but larger than it should be –
+  the "circle of least confusion". The stigmator's two controls (X and Y) add an opposite astigmatism; when it
+  matches the lens's own, both directions focus in the same plane again.
+
+  How to recognise it: above and below focus, features smear in two perpendicular directions (the smear
+  rotates by 90° as you pass through focus). When the stigmators are correct, defocusing only blurs the image
+  evenly.
+
+Equations
+  (6.1) Residual astigmatism:  A_res = ΔF (cos 2φ, sin 2φ) − (s_x, s_y),  ΔF_res = |A_res|
+  (6.2) Spot size along the two directions:  d_u,v = 2α · | z ± ΔF_res / 2 |
+  (6.3) Circle of least confusion (z = 0):  d = α · ΔF_res
+  (6.4) Each direction is then combined with the ideal probe:  d = √(d₀² + d_u,v²)
+
+        ΔF       lens astigmatism: distance between the two line foci   nm     default 1500
+        φ        direction of the astigmatism                           degrees  default 30
+        (the "2φ" appears because astigmatism repeats every 180°)
+        s_x, s_y stigmator X and Y settings, in the same units as ΔF    nm     default 0, 0
+        A_res    remaining astigmatism after the stigmator (a vector)  nm
+        z        focus offset from the circle of least confusion       nm     default 0
+        α        convergence semi-angle                                 rad    default 8 mrad
+        d_u, d_v spot sizes along the two perpendicular directions     nm
+        d₀       ideal (stigmated, in-focus) probe diameter             nm     2 nm
+
+Worked example (ΔF = 1500 nm, φ = 30°, stigmators off, z = 0, α = 8 mrad)
+  A_res      = 1500 × (cos 60°, sin 60°) − (0, 0) = (750, 1299) nm → ΔF_res = 1500 nm
+  d_u = d_v  = 2 × 0.008 × 750 nm                  = 12.0 nm (round spot: circle of least confusion)
+  with d₀    = √(2² + 12²)                         = 12.2 nm   ← "Spot diameter long / short" = 12.2 / 12.2
+  Perfect correction: X = 1500 cos 60° = 750, Y = 1500 sin 60° = 1299 (shown under the sliders).
+
+Cross-check
+  • Geometry of line foci and the circle of least confusion: Williams & Carter, Sec. 6.6 [31]; Reimer [19].
+  • The images are simulated: a synthetic "gold on carbon" test pattern blurred by the elliptical spot, with each
+    direction treated as a Gaussian of that width. They show the behaviour, not a measured image.
+
+Cross-check against real images (DeepFocus data)
+  The same geometry was fitted to 1,260 real images from the DeepFocus study [57] (Zeiss Merlin, 1.5 kV,
+  1.5 nA, In-lens SE, 10 nm pixels). The study's 17 areas were imaged with a known focus error (up to
+  ±20 µm) and known stigmator error (up to ±5 units), each at several focus steps. Two images of the same area
+  differ only in their beam spot, so dividing their Fourier spectra removes the specimen. What is left is how
+  much the blur changed in each direction θ:
+  (6.5) σ₊²(θ) − σ₋²(θ) = (α²/4) · δ · [ 2(z + z₀) + a_x cos 2θ + a_y sin 2θ ],   a = G (s − s_best) + b
+
+
+        σ₊, σ₋   blur (Gaussian width) of the image at focus z + δ/2 and z − δ/2    px
+        δ        focus step between the two images                                    nm
+        z        focus error of the midpoint (working distance minus best)            nm
+        z₀       offset between the expert's best focus and the sharpest probe        nm     fitted: 630
+        a_x, a_y astigmatism vector (same as A_res in 6.1)                            nm
+        G        stigmator matrix: nm of astigmatism per stigmator unit + rotation    nm/unit
+        s        stigmator setting (X, Y) in the microscope's units                    –
+        α        convergence semi-angle                                              rad    fitted: 10.2 mrad
+
+  Result: α = 10.2 mrad; one stigmator unit = 13.3 µm of astigmatism, with the stigmator axes turned −13°
+  from the scan direction. On areas the fit never saw, one ±5 µm image pair gives the focus error to 1.4 µm
+  and the stigmator error to 0.46 units (median), against 9.8 µm and 3.9 units with no correction. The
+  model works well up to about 4 stigmator units; beyond that the blur is too strong for the approximation
+  and a second correction step is needed. The Stigmator page uses this as a focus assistant. The method is the
+  same two-image idea as MAPFoSt [58].
+  • Worked check: a ±5 µm pair (δ = 10 µm) at z = 10 µm with no astigmatism gives
+    σ₊² − σ₋² = (0.0102²/4) × 10,000 nm × 2 × 10,630 nm = 5,530 nm² = 55 px² (10 nm pixels).
+
+
+=====================================================================
+7. SCAN COILS
+=====================================================================
+
+What they do
+  Two pairs of deflection coils tilt the beam so that it pivots about a point just above the objective lens and
+  sweeps across the sample line by line, like the beam in an old television. The detector signal recorded at
+  each point becomes one pixel. Magnification is simply how much smaller the scanned area is than the screen –
+  no lens changes when you zoom in.
+
+The physics
+  To cover a field of view the beam must be tilted by a small angle. A magnetic field bends a moving electron
+  with a force that depends on its momentum, so the coils need a certain "field × length". The pixel size
+  (field of view ÷ pixels per line) must be no larger than about half the probe size; otherwise detail between
+  pixels is lost and patterns can alias. The dwell time per pixel sets the dose and the frame time.
+
+Equations
+  (7.1) Scan angle:     tan θ = FOV / 2L
+  (7.2) Deflection:     sin θ = e (B l) / p,   p = γ m₀ v
+  (7.3) Magnification:  M = w_display / FOV
+  (7.4) Pixel size:     pixel = FOV / N
+  (7.5) Frame time:     t_frame = N² × t_dwell
+
+        θ          half-angle of the scan                              rad (page shows millidegrees)
+        FOV        field of view (width scanned on the sample)         m      default 2 µm
+        L          distance from the pivot point to the sample:
+                   working distance + 20 mm                            m      default 10 + 20 = 30 mm
+        B l        magnetic field × length of the deflection coil      T m (page shows µT·m)
+        p          relativistic momentum of the electron               kg m/s
+        γ, v       Lorentz factor and speed, Section 2                 –, m/s  default 15 kV
+        M          magnification                                       –
+        w_display  display width (the classic 127 mm Polaroid width)   m      0.127
+        N          pixels per line                                     –      default 1024
+        t_dwell    time the beam stays on one pixel                    s      default 1 µs
+
+Worked example (FOV 2 µm, WD 10 mm, 15 kV, 1024 px, 1 µs, probe 5 nm)
+  θ        = arctan(2 µm / (2 × 30 mm))          = 3.33 × 10⁻⁵ rad = 1.91 millidegrees
+  p        = γ m₀ v at 15 kV                      = 6.67 × 10⁻²³ kg m/s
+  B l      = sin θ × p / e                        = 0.0139 µT·m
+  M        = 0.127 m / 2 µm                       = 63 500×
+  pixel    = 2000 nm / 1024                       = 1.95 nm  (≤ probe/2 = 2.5 nm → sampling is fine)
+  t_frame  = 1024² × 1 µs                         = 1.05 s
+
+Cross-check
+  • The pivot distance (20 mm above the objective) and the 127 mm display width are conventions, so the absolute
+    coil field and magnification are illustrative. Magnification on modern SEMs is quoted for a stated display
+    width, which differs between makers – the field of view is the unambiguous quantity.
+  • Sampling rule (pixel ≤ probe/2, Nyquist): Goldstein et al. [8].
+  • The raster drawing is a schematic, not data.
+
+
+=====================================================================
+8. OBJECTIVE LENS
+=====================================================================
+
+What it does
+  The objective is the last and strongest lens. It focuses the beam into the small probe that scans the sample.
+  The size of that probe sets the best resolution the microscope can reach.
+
+The physics
+  Four effects make the probe bigger than a point:
+  • the image of the source itself (smaller if you ask for less current);
+  • diffraction – the wave nature of the electron blurs any focus by about λ/α;
+  • spherical aberration – electrons at the edge of the cone focus too strongly; it grows as α³;
+  • chromatic aberration – electrons with slightly different energies focus at different heights; it grows with
+    α and with ΔE/E, so it matters most at low kV.
+  Diffraction gets smaller as α grows, while the aberrations get bigger, so there is a best angle α_opt where
+  the total is smallest. A shorter working distance reduces both aberration coefficients, which is why
+  high-resolution imaging is done close to the lens; immersion and "snorkel" lenses put the sample in the lens
+  field to reduce them further.
+
+Equations
+  (8.1) Source (Gaussian) term:   d_I = (1/α) √(4 I_p / (π² B_r V))
+  (8.2) Diffraction:              d_A = 0.54 λ / α
+  (8.3) Spherical aberration:     d_S = 0.18 C_s α³
+  (8.4) Chromatic aberration:     d_C = 0.34 C_c (ΔE / eV) α
+  (8.5) Total FW50 probe (Barth & Kruit):
+        d_p = √( [ d_I^1.3 + (d_A⁴ + d_S⁴)^(1.3/4) ]^(2/1.3) + d_C² )
+
+        d_p        probe diameter containing 50 % of the current (FW50)  m (page shows nm)
+        d_I, d_A, d_S, d_C   the four contributions above               m
+        α          convergence semi-angle                               rad    page finds the best value
+        I_p        probe current                                        A      default 100 pA
+        B_r        reduced brightness (brightness ÷ voltage)            A m⁻² sr⁻¹ V⁻¹   Schottky 1 × 10⁸
+        V          accelerating voltage                                 V      default 5 kV
+        λ          electron wavelength, Eq. (2.4)                       m      17.3 pm at 5 kV
+        C_s        spherical-aberration coefficient                     m      Schottky default 0.18 mm
+        C_c        chromatic-aberration coefficient                     m      Schottky default 0.10 mm
+        ΔE         energy spread of the source                          eV     Schottky 0.7 eV
+        0.54, 0.18, 0.34, 1.3, 4   numerical factors of the FW50 addition rule (Barth & Kruit)
+
+Worked example (Schottky, 5 kV, 100 pA, default C_s and C_c; the page scans α and keeps the minimum)
+  At the optimum α_opt = 22.9 mrad:
+    d_I = 0.394 nm,  d_A = 0.54 × 17.3 pm / 0.0229 = 0.409 nm,  d_S = 0.18 × 0.18 mm × 0.0229³ = 0.387 nm,
+    d_C = 0.34 × 0.10 mm × (0.7/5000) × 0.0229 = 0.109 nm
+  d_p = 0.75 nm   ← "Optimum probe diameter";  "Dominant term" = diffraction (0.409 nm, nearly tied with
+  the source and spherical terms).
+
+Cross-check
+  • Addition rule: Barth & Kruit 1996 [32], as given by Hagen & Kruit [33].
+  • The FEG values of C_s, C_c and brightness are "effective" values chosen so that the formula reproduces the
+    resolution specifications in the Apreo 2 datasheet [34]; they are not the manufacturer's lens constants.
+    Tungsten and LaB₆ use generic values (≈1–2 mm), calibrated to the Inspect S50/S60 datasheet for tungsten.
+  • A sub-nanometre probe at 5 kV is typical of current high-end FEG-SEM specifications; the image resolution is
+    worse because of the interaction volume (Section 12).
+
+
+=====================================================================
+9. IN-LENS DETECTORS (T1 / T2 / T3)
+=====================================================================
+
+What they do
+  Modern FEG-SEMs place detectors inside the column. The magnetic field of the objective lens pulls the electrons
+  leaving the sample back up the column and sorts them by energy and angle. On Thermo Fisher's "Trinity" system
+  [29]:
+  • T1 (lower in-lens) collects the backscattered electrons (BSEs), which are fast. Its signal mainly shows
+    composition (atomic number), even at 1–2 kV. It is split into segments: the sum shows composition, the
+    difference shows topography.
+  • T2 (in-lens SE) collects the slow secondary electrons (SEs). They are steered through the hole in T1 onto
+    T2, giving a sharp, surface-sensitive image dominated by SE1 (see below).
+  • T3 (in-column) receives only the very slowest SEs, which makes it the most sensitive to the outermost
+    surface – thin contamination layers and surface charging.
+  In short, the in-lens detectors act as energy filters. Other makers use other names (Zeiss InLens/EsB,
+  JEOL UED), but the physics is the same.
+
+The physics – SE1 and SE2
+  Secondary electrons come from two places:
+  • SE1 are made by the incoming beam right where it enters, so they come from a spot about as small as the
+    probe. They carry the fine detail.
+  • SE2 are made by backscattered electrons on their way out of the sample, over an area as wide as the
+    interaction volume. They carry low-resolution information.
+  For every SE1 there are on average βη SE2, where η is the backscatter coefficient (fraction of beam electrons
+  that bounce back out) and β is how many times more efficiently a leaving BSE makes secondaries than an
+  incoming beam electron (β ≈ 2–3) [11].
+  (Note for your own text: in your document the roles were swapped – β is the efficiency factor and η the
+  backscatter coefficient, not the other way round.)
+
+  The chamber ETD collects SE1 + SE2 (+ SE3 from the chamber walls). The in-lens SE detector sees relatively more
+  SE1, which is why its images are sharper.
+
+Equations
+  (9.1) δ = δ_SE1 (1 + β η),   SE2/SE1 = β η
+  (9.2) Fraction of the SE1 signal within radius r of the beam (Gaussian probe):
+        F_SE1(r) = 1 − exp(−r² / 2σ²),  σ = d_probe / 2.355
+  (9.3) Chung–Everhart energy distribution of SEs:
+        dN/dE ∝ E / (E + φ)⁴,  peak at E = φ/3
+  (9.4) Fraction of SEs emitted below energy E (closed form of 9.3):
+        F(E) = E² (E + 3φ) / (E + φ)³
+
+        δ         total SE yield (SEs per beam electron)                  –
+        δ_SE1     SE1 yield                                              –
+        β         SE2 generation efficiency of a leaving BSE ÷ that of
+                  the incoming beam                                      –      2 (page)
+        η         backscatter coefficient, from the Monte Carlo          –      Au at 5 kV: 0.575
+        r         distance from the beam axis                            nm
+        σ         standard deviation of the Gaussian probe               nm
+        d_probe   probe diameter (FWHM)                                  nm     default 2 nm
+        E         SE kinetic energy                                      eV
+        φ         work function of the sample                            eV     default 4.5
+        F(E)      fraction of all SEs with energy below E               –
+
+  In the radial graph the SE2 curve is the distribution of BSE exit points from the Monte Carlo, and the
+  "in-lens" curve assumes the in-lens detector sees SE2 suppressed 5× relative to the ETD.
+
+Worked example (Au, 5 kV, probe 2 nm, φ = 4.5 eV, T3 cut-off 2 eV)
+  η (Monte Carlo, 1500 electrons) = 0.575   → SE2/SE1 = 2 × 0.575 = 1.15
+  SE2 source radius r50 (median BSE exit radius) = 8.9 nm;  SE1 radius ≈ probe/2 = 1.0 nm
+  T3 share: F(2) = 2² × (2 + 13.5) / (2 + 4.5)³ = 62 / 274.6 = 0.226 → 23 % of SEs go to T3, 77 % to T2
+
+Cross-check
+  • η for gold at 5 kV: the Monte Carlo is validated against measured η in README §3.1; it over-predicts by
+    5–12 % for heavy elements (screened-Rutherford cross section).
+  • β ≈ 2–3: Seiler 1983 [11]. Chung–Everhart: [23]. Detector roles: Thermo Fisher white paper [29].
+  • The 5× SE2 suppression and the 2 eV T3 cut-off are illustrative assumptions (they depend on the lens
+    field and working distance); they are labelled as such on the page.
+
+
+=====================================================================
+10. ETD (EVERHART–THORNLEY DETECTOR)
+=====================================================================
+
+What it does
+  The Everhart–Thornley detector, invented in 1960, is the standard SE detector in the sample chamber. A wire
+  grid in front of it, at +200 to +300 V, attracts the slow SEs – even from surfaces facing away from it, which is
+  why SE images look lit from the detector's side. Behind the grid, a scintillator at +10 kV accelerates each SE
+  so hard that it produces a flash of light. The light travels down a light guide to a photomultiplier tube
+  (PMT), which turns it back into electrons and multiplies them about a million times. With the grid at −50 V the
+  SEs are pushed away and only fast BSEs that happen to fly straight at the scintillator are recorded.
+
+The physics – how much signal, how much noise
+  Each step of the chain loses part of the signal, and any step where only a few particles are left adds noise.
+  The detective quantum efficiency (DQE) measures this: DQE = 1 means the detector adds no noise; DQE = 0.5
+  means you need twice the dwell time for the same image quality.
+
+Equations
+  (10.1) SE energy spectrum (Chung–Everhart): dN/dE ∝ E / (E + φ)⁴, peak at φ/3
+  (10.2) Electron–hole pairs made in the scintillator:  n_eh = e V_sc / E_pair
+  (10.3) Photons:                n_ph = f_rad × n_eh
+  (10.4) Photoelectrons:         n_pe = n_ph × T × QE
+  (10.5) PMT gain:               G = δᴺ
+  (10.6) DQE ≈ (1 − e^(−n_pe)) / (1 + (1/n_pe) · δ/(δ − 1))
+
+        E         SE energy                                             eV
+        φ         work function of the sample                           eV     default 4.5
+        V_sc      scintillator bias (the SE's landing energy is eV_sc)  V      default 10 kV
+        E_pair    energy needed to make one electron–hole pair          eV     default 3.6
+        n_eh      electron–hole pairs per SE                            –
+        f_rad     fraction of pairs that recombine by emitting light    –      default 2 %
+        n_ph      photons made per SE                                   –
+        T         fraction of photons the light guide delivers          –      default 50 %
+        QE        quantum efficiency of the PMT photocathode
+                  (photoelectrons per photon)                           –      default 20 %
+        n_pe      photoelectrons per SE (the weakest link)              –
+        δ         secondary-emission gain of one PMT dynode             –      default 4
+        N         number of dynodes                                     –      default 10
+        G         total PMT gain                                        –
+        DQE       detective quantum efficiency                          –
+        δ/(δ−1)   PMT excess-noise factor (extra noise from random gain
+                  at each dynode)                                       –
+        1 − e^(−n_pe)   probability that an SE gives at least one
+                  photoelectron                                         –
+
+Worked example – how the page arrives at DQE = 0.80 (all defaults)
+  n_eh  = 10 000 eV / 3.6 eV                = 2 778 pairs per SE
+  n_ph  = 0.02 × 2 778                      = 55.6 photons
+  n_pe  = 55.6 × 0.5 × 0.2                  = 5.56 photoelectrons
+  G     = 4¹⁰                               = 1.05 × 10⁶
+  noise factor δ/(δ−1) = 4/3                = 1.333
+  1 / (1 + 1.333/5.56) = 1 / 1.240          = 0.806
+  1 − e^(−5.56)                             = 0.996
+  DQE   = 0.806 × 0.996                     = 0.803 → shown as 0.80
+  Also shown: SE peak at φ/3 = 1.5 eV; 98.1 % of SEs are emitted below 50 eV (Eq. 9.4 with E = 50).
+
+Cross-check – important
+  • The 0.80 is the DQE of an ideal, clean chain with these textbook inputs. Measured DQE values of real chamber
+    detectors are much lower: an image-histogram method found 0.16 for an in-chamber detector and 0.32 for an
+    in-lens detector, with Joy's method giving 0.15–0.22 and 0.3–0.6 respectively, and Joy noted that DQE can
+    vary by orders of magnitude with detector geometry and age [52]. Ageing scintillators, contamination on the
+    scintillator and imperfect light-guide coupling are the usual reasons [53]. The page's chain is correct as
+    physics; its default inputs are optimistic. The planner and image simulator do not use this page's 0.80:
+    for the ETD they assume a collection efficiency of 0.5 with no further DQE loss, plus the extra detector
+    noise fitted to your Helios ETD image. That effective 0.5 is still above the measured 0.15–0.22, so the
+    planner may be somewhat optimistic about ETD noise (only the chamber BSE chain has a DQE measured on your
+    images, 0.2 at 10 kV). See suggestion d at the end.
+  • E_pair = 3.6 eV is the value for silicon (used in the BSE diode, Section 11). For scintillator crystals the
+    energy per pair is larger (several times the band gap), and only part of those pairs emit light. What matters
+    for the chain is the product: here 0.02 / 3.6 eV = 5.6 photons per keV deposited. This is the right order of
+    magnitude: a YAG:Ce scintillator imaged with a high-aperture objective gave 26 collected photons per 30 keV
+    electron at an estimated light-collection efficiency of 0.38, i.e. roughly 2–3 photons per keV reaching the
+    optics [54]. Suggested wording change on the page: call the two inputs "energy per light-emitting
+    excitation" or replace them with a single "photons per keV" input.
+  • PMT noise factor: for a chain of identical dynodes with Poisson statistics, the relative gain variance is
+    1/(δ − 1), so the noise factor is 1 + 1/(δ − 1) = δ/(δ − 1) [55]. With δ = 4 this is 1.33, as used.
+  • Small double-count: the 1/(1 + ...) term already includes the chance of getting zero photoelectrons, so
+    multiplying by (1 − e^(−n_pe)) counts that loss twice. The effect is 0.4 % here (n_pe = 5.6) but becomes large
+    for very weak chains (n_pe < 2). Suggested fix: drop the (1 − e^(−n_pe)) factor.
+  • Chain stages (photon generation, escape, light guide, photocathode, multiplication): Schauer & Autrata [53];
+    ETD design: Everhart & Thornley 1960 [56]; MASC 534 Lec 16 [28].
+
+
+=====================================================================
+11. BSE DETECTOR (SOLID-STATE DIODE)
+=====================================================================
+
+What it does
+  The annular BSE detector is a large, flat silicon diode with a hole in the middle, mounted just under the
+  objective lens. Each backscattered electron that hits it produces a burst of electron–hole pairs, so the diode
+  gives a current hundreds of times larger than the BSE current itself. Because heavier elements backscatter more
+  electrons, the BSE image shows composition (atomic-number contrast). With the diode split into segments,
+  adding the segments shows composition and subtracting them shows topography.
+
+The physics
+  A BSE first has to cross a thin "dead" layer at the diode surface, where it loses energy without producing
+  signal. The rest of its energy makes one electron–hole pair per 3.6 eV. At low beam energy the BSEs are slow,
+  lose a large part of their energy in the dead layer, and the signal falls towards the electronic noise – this is
+  why chamber BSE diodes become poor below about 3–5 kV. The fraction of BSEs that hit the diode depends on its
+  inner and outer radius and its height above the sample; BSEs leave a flat sample roughly with a cosine angular
+  distribution.
+
+Equations
+  (11.1) Pairs per BSE:          n_eh = (E_BSE − E_dead) / 3.6 eV   (zero if E_BSE ≤ E_dead)
+  (11.2) Geometric collection:   f_geom = sin²θ₂ − sin²θ₁,  θ_i = arctan(r_i / h)
+  (11.3) Diode current gain:     I_diode / I_beam = η × f_geom × ⟨n_eh⟩
+
+        E_BSE      energy of a backscattered electron (from the Monte Carlo)  keV
+        E_dead     energy lost in the dead layer                              keV    default 1.0
+        3.6 eV     mean energy to make one electron–hole pair in silicon      eV
+        n_eh       electron–hole pairs per detected BSE                       –
+        f_geom     fraction of BSEs leaving a flat sample that hit the diode  –
+        θ₁, θ₂     angles from the axis to the inner and outer edge           rad
+        r₁, r₂     inner and outer radius of the diode                        mm     default 1.5, 10
+        h          height of the diode above the sample                       mm     default 6
+        η          backscatter coefficient (Monte Carlo)                      –      Cu at 15 kV: 0.321
+        ⟨n_eh⟩     average pairs per BSE                                      –
+
+Worked example (Cu, 15 kV, h = 6 mm, r = 1.5–10 mm, E_dead = 1 keV; 2000 simulated electrons)
+  η                     = 0.321 ± 0.010
+  θ₁ = arctan(1.5/6)    = 14.0°;   θ₂ = arctan(10/6) = 59.0°
+  f_geom                = sin²59.0° − sin²14.0° = 0.735 − 0.059 = 0.677 → 67.7 %
+  mean BSE energy       = 10.5 keV → ⟨n_eh⟩ ≈ (10.5 − 1.0) keV / 3.6 eV ≈ 2 650 pairs
+  diode current gain    = 0.321 × 0.677 × 2 650 ≈ 576×
+  BSEs below 1 keV (lost in the dead layer) = 0.2 %
+
+Cross-check
+  • η for copper at 15 kV ≈ 0.30 in measured compilations; the Monte Carlo value (0.32) is within its stated
+    accuracy (README §3.1).
+  • 3.6 eV per pair in silicon and the dead-layer behaviour: Radzimski 1987 [43]. The dead-layer loss is a
+    user setting here; on your 774 steel images we measured an effective threshold of 2–3.4 keV for the four
+    instruments' BSE detectors (README §3.6), larger than the 1 keV default – worth stating on the page.
+  • The cosine law is an approximation for normal incidence; tilted samples backscatter forwards.
+
+
+=====================================================================
+12. SAMPLE AND STAGE (INTERACTION VOLUME)
+=====================================================================
+
+What it does
+  The sample sits on a stage that moves in x, y and height, and can tilt and rotate. Inside the sample, the beam
+  electrons scatter and spread into a pear- or apple-shaped region called the interaction volume. Every signal
+  is made somewhere in this volume: SEs only in the top few nanometres, BSEs from up to about a third of the
+  electron range, X-rays from most of it.
+
+The physics
+  The page tracks a few thousand electrons one by one (a Monte Carlo simulation). Between collisions each
+  electron travels a random distance; at each collision with a nucleus it changes direction (elastic
+  scattering); all along its path it loses energy to the electrons of the material. Light, low-density
+  materials (carbon, silicon) let the electrons go deep before they turn around – a deep pear shape. Heavy
+  materials (gold) turn them around quickly – a shallow apple shape, and more of them come back out as BSEs.
+  Tilting the sample makes it easier for electrons to escape, so η and the SE yield rise (this is why EBSD
+  samples are tilted to 70°).
+
+Equations
+  (12.1) Kanaya–Okayama range:  R_KO = 0.0276 A E₀^1.67 / (Z^0.89 ρ)   [µm]
+  (12.2) Mean free path between elastic collisions:  λ = 1 / Σᵢ Nᵢ σᵢ
+  (12.3) Random step length:  s = −λ ln R
+  (12.4) Backscatter coefficient vs tilt (Arnal):  η(θ) = (1 + cos θ)^(−9/√Z)
+
+        R_KO   total electron range                                    µm
+        A      atomic weight (mass-weighted for compounds)             g/mol  Si 28.09
+        E₀     beam energy                                             keV    default 15
+        Z      atomic number (mass-weighted for compounds)             –      Si 14
+        ρ      density                                                 g/cm³  Si 2.33
+        λ      elastic mean free path                                  nm
+        Nᵢ     number of atoms of element i per unit volume            m⁻³
+        σᵢ     screened-Rutherford elastic cross section of element i  m²
+        s      length of the next step                                 nm
+        R      random number between 0 and 1                           –
+        η(θ)   backscatter coefficient at tilt θ                       –
+        θ      tilt angle of the sample                                degrees  default 0
+
+  Energy loss along each step uses the Joy–Luo stopping power (or Bethe, selectable), with the mean ionisation
+  energy from Berger–Seltzer (or Bloch, J = 11.5 Z eV).
+
+Worked example (bulk Si, 15 kV, 2000 electrons, seed 1, Joy–Luo, Berger–Seltzer)
+  R_KO = 0.0276 × 28.09 × 15^1.67 / (14^0.89 × 2.33) = 2.93 µm   ← "Kanaya–Okayama R"
+  Monte Carlo: η = 0.167 ± 0.008;  95 % of electrons stop above 2.02 µm;  BSE exit radius r50 = 708 nm;
+  half of the BSEs come from the top 428 nm.
+
+Cross-check
+  • Measured η for Si at 15 kV is about 0.16–0.17, matching the simulation; the program's full η validation
+    against experimental data is in README §3.1.
+  • The 95 % depth (2.0 µm) is below R_KO (2.9 µm), as expected: R_KO is close to the maximum range, not a
+    percentile.
+  • Limits (shown on the page): screened-Rutherford scattering over-predicts η by 5–12 % for Z > 30; continuous
+    energy loss is unreliable below 1–2 keV; no crystal effects; X-ray tally ignores absorption.
+  • Sources: Joy 1995 [1], Joy & Luo 1989 [5], Kanaya & Okayama 1972 [2].
+
+
+=====================================================================
+13. VACUUM SYSTEM
+=====================================================================
+
+What it does
+  Electrons must travel about half a metre without hitting gas molecules; the emitter must be protected from ion
+  bombardment; and contamination must be kept low. Typical pressures: sample chamber 10⁻⁴–10⁻³ Pa (turbo pump),
+  Schottky gun about 10⁻⁷ Pa, cold FEG about 10⁻⁸ Pa (ion pumps). In variable-pressure or environmental mode, gas
+  at 10–2000 Pa is let into the chamber on purpose to neutralise charging on insulators or to image wet samples.
+  The beam then scatters on its way through the gas into a wide, faint "skirt" around the probe.
+
+The physics
+  At a given pressure, the gas molecules are a fixed distance apart on average (the mean free path). An electron
+  crossing a gas layer of thickness L collides on average m times; the fraction that crosses without any
+  collision – and so still forms the sharp probe – is e^(−m). If m is well below 1 the probe survives
+  (oligo-scattering); if m is several, almost nothing is left of it. At high vacuum, the time for one layer of
+  gas molecules to cover a clean surface is a measure of how quickly contamination builds up.
+
+Equations
+  (13.1) Monolayer time (every molecule sticks):  τ_ML ≈ 2.5 × 10⁻⁶ Torr s / p
+  (13.2) Gas mean free path:      λ_gas = k_B T / (√2 π d² p)
+  (13.3) Scattering events:       m = σ_T p L / (k_B T)
+  (13.4) Unscattered fraction:    f = e^(−m)
+  (13.5) Skirt radius (Danilatos): R_skirt = (364 Z / E) (p / T)^(1/2) L^(3/2)
+
+        τ_ML     time to form one monolayer                            s
+        p        gas pressure (1 Torr = 133.3 Pa)                      Pa     default 100 Pa
+        λ_gas    mean free path of gas molecules                       m
+        k_B T    thermal energy                                        J      T = 293 K
+        d        diameter of a gas molecule (N₂)                       m      0.37 nm
+        m        mean number of electron–gas collisions                –
+        σ_T      total electron scattering cross section of one gas
+                 molecule (2 × N atom, screened Rutherford)            m²
+        L        gas path length (sample to pressure-limiting aperture)  m      default 2 mm
+        f        fraction of the beam that is not scattered            –
+        R_skirt  radius of the scattered skirt                         m (page shows µm)
+        Z        atomic number of the gas                              –      7 (N)
+        E        beam energy                                           eV     default 20 keV
+        T        gas temperature                                       K      293
+
+Worked example (100 Pa, 2 mm, 20 kV, N₂)
+  τ_ML      = 2.5×10⁻⁶ / (100/133.3)                          = 3.3 µs
+  λ_gas     = 1.381×10⁻²³ × 293 / (√2 × π × (0.37×10⁻⁹)² × 100) = 66.5 µm
+  n = p/k_BT = 100 / (1.381×10⁻²³ × 293)                     = 2.47 × 10²² molecules/m³
+  σ_T       = 6.62 × 10⁻²² m² per molecule
+  m         = 6.62×10⁻²² × 2.47×10²² × 0.002                  = 0.033
+  f         = e^(−0.033)                                       = 96.8 %   → oligo-scattering regime
+  R_skirt   = (364 × 7 / 20 000) × √(100/293) × 0.002^1.5      = 6.66 µm
+
+Cross-check
+  • The skirt formula and the scattering regimes: Danilatos 1988 [22] (Adv. Electron. Electron Phys. 71, 109–250).
+  • σ_T uses the same screened-Rutherford cross section as the Monte Carlo, so it is a total elastic cross
+    section; inelastic collisions add a little to m, so the true unscattered fraction is slightly lower.
+  • Monolayer rule: MASC 534 Lec 6 [28]; kinetic mean free path: standard kinetic theory.
+
+
+=====================================================================
+CHANGES MADE TO THE APP WHILE PREPARING THIS DOCUMENT
+=====================================================================
+  1. Gun page now opens on the Schottky FEG, like every other page (question 1).
+  2. One brightness per source on every page: W 8 × 10⁸, LaB₆ 8 × 10⁹, Schottky 2 × 10¹², cold FEG
+     2 × 10¹³ A m⁻² sr⁻¹ at 20 kV (reduced brightness 4 × 10⁴, 4 × 10⁵, 1 × 10⁸, 1 × 10⁹ A m⁻² sr⁻¹ V⁻¹).
+
+Suggested but NOT yet changed (please decide):
+  a. ETD page: change the default inputs so the chain gives a DQE closer to measured chamber ETDs (≈ 0.2–0.5),
+     or keep the ideal values and add the measured range as a note; drop the double-counted (1 − e^(−n_pe))
+     factor; replace "3.6 eV per pair × 2 % radiative" by one "photons per keV" input.
+  b. Gun page: use the Murphy–Good (image-charge-corrected) field-emission equation for the cold FEG.
+  c. BSE page: default dead-layer loss 2 keV instead of 1 keV, in line with the measured thresholds.
+  d. Planner: lower the ETD's effective efficiency from 0.5 towards the measured 0.15–0.22 (or fit it on more
+     of your ETD images), so recommended ETD dwell times are not too short.
+
+
+=====================================================================
+REFERENCES (numbering as in the README)
+=====================================================================
+ [1]  D. C. Joy, Monte Carlo Modeling for Electron Microscopy and Microanalysis (Oxford UP, 1995).
+ [2]  K. Kanaya and S. Okayama, J. Phys. D 5, 43 (1972). https://doi.org/10.1088/0022-3727/5/1/308
+ [5]  D. C. Joy and S. Luo, Scanning 11, 176 (1989). https://doi.org/10.1002/sca.4950110404
+ [8]  J. I. Goldstein et al., Scanning Electron Microscopy and X-Ray Microanalysis, 4th ed. (Springer, 2018).
+      https://doi.org/10.1007/978-1-4939-6676-9
+ [11] H. Seiler, J. Appl. Phys. 54, R1 (1983). https://doi.org/10.1063/1.332840
+ [19] L. Reimer, Scanning Electron Microscopy, 2nd ed. (Springer, 1998). https://doi.org/10.1007/978-3-540-38967-5
+ [20] P. W. Hawkes and E. Kasper, Principles of Electron Optics, Vol. 1 (Academic Press, 1989).
+ [22] G. D. Danilatos, Adv. Electron. Electron Phys. 71, 109–250 (1988).
+ [23] M. S. Chung and T. E. Everhart, J. Appl. Phys. 45, 707 (1974). https://doi.org/10.1063/1.1663306
+ [28] Y.-T. Shao, MASC 534 lecture notes, Lec 1–22 (USC, Fall 2026).
+ [29] Thermo Fisher Scientific, Apreo Trinity Detection System, white paper WP0014.
+      https://assets.thermofisher.com/TFS-Assets/MSD/Reference-Materials/apreo-trinity-detection-system-materials-science-white-paper-wp0014.pdf
+ [31] D. B. Williams and C. B. Carter, Transmission Electron Microscopy, 2nd ed. (Springer, 2009).
+      https://doi.org/10.1007/978-0-387-76501-3
+ [32] J. E. Barth and P. Kruit, Optik 101, 101 (1996).
+ [33] C. W. Hagen and P. Kruit, J. Vac. Sci. Technol. B 27, 2654 (2009). https://doi.org/10.1116/1.3237132
+ [34] Thermo Fisher Scientific, Apreo 2 / Apreo ChemiSEM datasheet DS0508.
+ [43] Z. J. Radzimski, Scanning Microscopy 1(3), article 11 (1987). https://core.ac.uk/download/395018777.pdf
+ [46] S. Dushman, Phys. Rev. 21, 623 (1923). https://doi.org/10.1103/PhysRev.21.623
+ [47] R. H. Fowler and L. Nordheim, Proc. R. Soc. Lond. A 119, 173 (1928). https://doi.org/10.1098/rspa.1928.0091
+ [48] W. Glaser, Z. Phys. 117, 285 (1941). https://doi.org/10.1007/BF01676330
+ [49] D. B. Langmuir, Proc. IRE 25(8), 977 (1937). https://www.worldradiohistory.com/Archive-IRE/30s/IRE-1937-08.pdf
+ [50] A. H. V. van Veen, C. W. Hagen, J. E. Barth and P. Kruit, "Reduced brightness of the ZrO/W Schottky
+      electron emitter," J. Vac. Sci. Technol. B 19, 2038 (2001). https://doi.org/10.1116/1.1409390
+ [51] L. W. Swanson and G. A. Schwind, "Review of field electron source use in electron microscopes,"
+      Microsc. Microanal. (2005).
+      https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9032BBF1DAB02A573A3CF92260FF331C/S1431927605503854a.pdf/review_of_field_electron_source_use_in_electron_microscopes.pdf
+ [52] "Image-histogram-based secondary electron counting to evaluate detective quantum efficiency in SEM,"
+      arXiv:2008.01917. https://arxiv.org/pdf/2008.01917 (cites D. C. Joy, C. S. Joy and R. D. Bunn, Scanning
+      18, 533 (1996) for the DQE method)
+ [53] P. Schauer and R. Autrata, "Performance of detector elements for electron microscopes" (2000).
+      https://webarchiv.lib.cas.cz:443/wayback/20090703070415/http://www.petr.isibrno.cz/professional/pdf/JMO00all.pdf
+ [54] "Low-energy single-electron detector with sub-micron resolution," arXiv:2510.04743.
+      https://arxiv.org/pdf/2510.04743
+ [55] Fine-sampling calorimeter prototype (PMT gain statistics, Eq. 4), arXiv:0809.3671.
+      https://arxiv.org/pdf/0809.3671
+ [56] T. E. Everhart and R. F. M. Thornley, "Wide-band detector for micro-microampere low-energy electron
+      currents," J. Sci. Instrum. 37, 246 (1960).
+      https://authors.library.caltech.edu/records/k4rkv-rk824/preview/EVEjsi60.pdf
+ [57] P. J. Schubert, R. Saxena and J. Kornfeld, "DeepFocus: fast focus and astigmatism correction for electron
+      microscopy," Nat. Commun. 15, 948 (2024). https://doi.org/10.1038/s41467-024-45042-3
+ [58] J. Binding, S. Mikula and W. Denk, "Low-dosage maximum-a-posteriori focusing and stigmation," Microsc.
+      Microanal. 19, 38–55 (2013). https://doi.org/10.1017/S1431927612013852

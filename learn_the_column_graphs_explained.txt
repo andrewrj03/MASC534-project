@@ -1,0 +1,610 @@
+SEM-TWIN – "LEARN THE COLUMN" TAB: THE GRAPHS
+What every graph shows, how it is calculated, and numbers to check it against
+=====================================================================
+
+Draft for proofreading – 25 November 2026
+
+HOW TO READ THIS DOCUMENT
+-------------------------
+This is the companion to the physics document ("Learn the column – physics explained"). That document explains the
+components and their equations; this one goes through every graph in the tab, one by one. Equation numbers such
+as Eq. (1.1) refer to the physics document. For each graph:
+
+  1. What is plotted     – the axes, the curves, the markers, and the default settings.
+  2. How it is calculated – which equation or simulation produces each curve, step by step.
+  3. Spot checks         – values read off the curves at chosen points, computed with the program's own code,
+                           so you can compare them with the graph and with a calculator.
+  4. What you should see  – the shape the physics predicts (slopes, peaks, crossings), as a quick test.
+  5. Limitations          – where the graph simplifies, and anything we found while checking.
+  6. Sources              – the references for the equations and input values.
+
+Numbers in square brackets refer to the reference list at the end (same numbering as the README and the physics
+document). Unless stated otherwise, all spot checks use the page's default slider settings.
+
+How to check a log-scale graph by eye: on a log–log plot a power law y ∝ xⁿ is a straight line of slope n (one
+decade up in x moves the line n decades in y). On a semi-log plot (log y, linear x), an exponential is a straight
+line.
+
+
+=====================================================================
+GRAPH 1. ELECTRON GUN – EMISSION CURRENT DENSITY
+=====================================================================
+
+What is plotted
+  Two versions, depending on the source chosen:
+  • Thermionic and Schottky sources (tungsten, LaB₆, Schottky FEG): current density J (A/cm², log scale)
+    against cathode temperature (1200–3000 K), one curve per source. A dotted vertical line marks the chosen
+    temperature and a black dot marks the current setting (the value shown as "Emission current density").
+  • Cold FEG: J (A/cm², log scale) against the electric field at the tip (2–8 V/nm), one curve, with the dotted
+    line and dot at the chosen field.
+  Default (since today): Schottky FEG, T = 1800 K, W = 2.8 eV, F = 1 V/nm.
+
+How it is calculated
+  • Thermionic curves: Richardson–Dushman law, Eq. (1.1): J = λ_R A₀ T² exp(−W_eff / k_B T), evaluated at 200
+    temperatures. For tungsten and LaB₆, W_eff = W. For the Schottky source, W_eff = W − ΔW with the barrier
+    lowering of Eq. (1.2) at its extraction field (1 V/nm, or the slider value when it is the selected source).
+  • Cold FEG curve: elementary Fowler–Nordheim law, Eq. (1.3), at 200 fields, W from the slider (4.5 eV).
+  • Units: the code works in A/m² and divides by 10⁴ for A/cm².
+
+Correction made while preparing this document
+  Until today the Schottky curve was drawn without the barrier lowering (plain thermionic emission from a 2.8 eV
+  surface), while the "Emission current density" number did include it. At 1800 K the curve therefore showed
+  2.8 A/cm² while the number said 6 449 A/cm² – a factor of about 2 300 between the graph and the text. The curve
+  now includes the lowering, and a dot marks the current setting so the two can be compared directly.
+
+Spot checks (J in A/cm²)
+  T (K)              1200        1500        1800        2100        2400        2700        3000
+  Tungsten (4.5 eV)  1.1×10⁻¹¹   1.0×10⁻⁷    4.9×10⁻⁵    0.0042      0.123       1.75        14.9
+  LaB₆ (2.4 eV)      0.0035      0.56        17.8        221         1 520       6 970       24 100
+  Schottky (2.8 eV, 1 V/nm → 1.6 eV)
+                     16.5        569         6 450       38 300      1.5×10⁵     4.5×10⁵     1.1×10⁶
+  Hand check (tungsten, 1800 → 2000 K): J₂/J₁ = (2000/1800)² × exp[(4.5 / 8.617×10⁻⁵)(1/1800 − 1/2000)] = 22.46;
+  the code gives 22.46.
+
+  Cold FEG, W = 4.5 eV:
+  F (V/nm)   2           3        4       5        6         7          8
+  J (A/cm²)  9.5×10⁻⁷    0.11     45.6    1 860    23 500    1.5×10⁵    6.3×10⁵
+
+What you should see
+  • The thermionic curves rise very steeply: a few hundred kelvin changes J by orders of magnitude, because the
+    exponential exp(−W/k_BT) dominates the T² factor.
+  • Lower work function → higher curve: LaB₆ (2.4 eV) lies far above tungsten (4.5 eV); the Schottky curve
+    (effective 1.6 eV) lies above both.
+  • At their normal operating temperatures – tungsten 2700 K, LaB₆ and Schottky 1800 K – the values are of order
+    1, 10–20 and 10³–10⁴ A/cm², the familiar ranking of the three sources.
+  • The Fowler–Nordheim curve rises by about nine orders of magnitude from 2 to 5 V/nm, then bends over.
+
+Limitations
+  • The curves run over 1200–3000 K for every source, but real cathodes operate in a narrow window (tungsten
+    ≈ 2700 K; LaB₆ and ZrO/W ≈ 1800 K). The parts far outside that window are mathematical, not physical – a
+    Schottky tip at 3000 K would be destroyed.
+  • The elementary Fowler–Nordheim form leaves out the image-charge correction to the barrier, so it
+    underestimates real cold-field-emission current densities (of order 10⁹ A/m² = 10⁵ A/cm² [51]). The shape of
+    the curve is right; its height is low.
+  • ΔW uses one field for the whole tip; real tips have a field that varies over the apex.
+
+Sources
+  Dushman 1923 [46]; Fowler & Nordheim 1928 [47]; Schottky lowering: Reimer Ch. 2 [19]; source parameters:
+  Goldstein et al. Table 2.1 [8]; current density ranges: Swanson & Schwind [51].
+
+
+=====================================================================
+GRAPH 2. ANODE – SPEED AND WAVELENGTH AGAINST VOLTAGE
+=====================================================================
+
+What is plotted
+  Two panels against accelerating voltage (0.2–30 kV, linear axes):
+  • Left: electron speed as a fraction of the speed of light, v/c. Solid line = relativistic (exact); dashed line
+    = classical (non-relativistic) formula.
+  • Right: de Broglie wavelength λ in picometres (relativistic).
+  A dotted vertical line marks the chosen voltage (default 20 kV).
+
+How it is calculated
+  • Relativistic v/c: γ = 1 + eV/m₀c² (Eq. 2.1), then v/c = √(1 − 1/γ²) (Eq. 2.2).
+  • Classical v/c: √(2eV/m₀) / c (Eq. 2.5).
+  • λ = h / √(2 m₀ e V*), with V* = V (1 + eV/2m₀c²) (Eqs. 2.3, 2.4).
+
+Spot checks
+  kV        0.2       1         5         10        20        30
+  v/c rel   0.0280    0.0625    0.1389    0.1950    0.2719    0.3284
+  v/c cls   0.0280    0.0626    0.1399    0.1978    0.2798    0.3427
+  λ (pm)    86.71     38.76     17.30     12.21     8.589     6.979
+  Independent check: at 100 kV the same code gives λ = 3.70 pm, the value in Williams & Carter, Table 1.2 [31].
+  Shortcut for a calculator: λ (nm) ≈ 1.226 / √(V (1 + 0.9785×10⁻⁶ V)) with V in volts.
+
+What you should see
+  • The two v/c curves start together and separate smoothly; the classical one is always above (it lets the
+    electron go too fast). The gap is +0.7 % at 5 kV, +2.9 % at 20 kV and +4.4 % at 30 kV. There is no threshold
+    where relativity "switches on".
+  • λ falls as roughly 1/√V: quadrupling the voltage from 5 to 20 kV halves λ (17.3 → 8.6 pm).
+
+Limitations
+  • None for the physics; these are exact formulas. The wavelength is not the resolution: the probe is about
+    100 times larger (Graph 8).
+
+Sources
+  Reimer Ch. 2 [19]; Williams & Carter Ch. 1 [31].
+
+
+=====================================================================
+GRAPH 3. CONDENSER LENSES – FOCAL LENGTH AGAINST LENS CURRENT
+=====================================================================
+
+What is plotted
+  Focal length f (mm, log scale) against lens excitation NI (200–3000 ampere-turns, linear), two curves: the exact
+  Glaser solution (solid) and the weak-lens approximation (dashed). A dotted line marks the chosen excitation.
+  Defaults: 20 kV, pole-piece half-width a = 5 mm; C1 at 1200 A-t, C2 at 900 A-t.
+  Title: "Weak-lens formula fails as the lens gets strong (k² ≳ 0.3)".
+
+How it is calculated
+  For each NI: B₀ = μ₀NI/(πa) (Eq. 3.2), k² = eB₀²a²/(8m₀V*) (Eq. 3.3), exact f = a / sin(π/√(1+k²)) (Eq. 3.4),
+  weak-lens 1/f = eμ₀²(NI)²/(16πm₀aV*) (Eq. 3.5).
+
+Spot checks (20 kV, a = 5 mm)
+  NI (A-t)    200     300     500     900     1200    1500    2000    2500    3000
+  k²          0.007   0.016   0.043   0.140   0.248   0.388   0.690   1.078   1.553
+  f exact     464     207     76.2    25.3    15.4    10.9    7.54    6.09    5.42   mm
+  f weak      461     205     73.8    22.8    12.8    8.2     4.61    2.95    2.05   mm
+  weak/exact  0.995   0.988   0.968   0.900   0.830   0.750   0.612   0.484   0.378
+  Hand check at 1200 A-t: k² = 0.248 → √1.248 = 1.117 → π/1.117 = 2.812 rad → sin = 0.324 → f = 5 mm / 0.324
+  = 15.4 mm.
+
+What you should see
+  • For weak lenses (left side) the two curves overlap, and both fall as 1/(NI)² – on this semi-log plot a steep
+    drop at small NI.
+  • As the lens gets stronger the exact curve flattens: f cannot fall below about a (5 mm) – the exact solution
+    reaches its minimum f = a at k² = 3, beyond the plotted range – while the weak-lens formula keeps falling as
+    1/(NI)². The error passes 10 % near k² ≈ 0.15 and 17 % at k² = 0.25, which is why the title warns at k² ≳ 0.3.
+  • Raising the kV (slider) shifts both curves to the right: the same focusing needs √2 more NI at double the kV.
+
+Limitations
+  • The bell-shaped field is an idealisation of a real pole piece. f here is the projective focal length of a
+    lens with the object far away; for strong lenses with the object inside the field, other focal lengths apply.
+  • NI range and a are typical values, not those of a specific instrument.
+
+Sources
+  Glaser 1941 [48]; Hawkes & Kasper [20].
+
+
+=====================================================================
+GRAPH 4. CONDENSER LENSES – RAY DIAGRAM
+=====================================================================
+
+What is plotted
+  A side view of the column from the source (top) to the specimen (bottom): three lenses drawn as yellow ellipses
+  (C1, C2, objective) with their focal lengths, the two intermediate crossovers (dotted lines), and six rays:
+  three from the centre of the source (blue) and three from its edge (red), each leaving at −0.03, 0 and +0.03
+  (arbitrary slope units). The vertical axis is height in mm; the horizontal scale is exaggerated (no units).
+
+How it is calculated
+  Paraxial thin-lens tracing: each ray travels in a straight line to the next lens, where its slope changes by
+  −x/f (x = height at the lens). Lens positions: C1 at 100 mm, C2 at 200 mm, objective at 300 mm; specimen 8 mm
+  below the objective. C1 and C2 use the exact Glaser focal lengths of Graph 3; the objective's focal length is
+  chosen so that it images the C2 crossover onto the specimen (1/f = 1/u + 1/WD).
+
+Spot checks (C1 page defaults: C1 1200 A-t → f = 15.44 mm, C2 900 A-t → f = 25.31 mm, Schottky)
+  Crossover 1 at 118.3 mm (C1 magnification 0.183); crossover 2 at 236.7 mm (C2 magnification 0.448);
+  objective magnification 8 / 63.3 = 0.126. Total demagnification 97×; the 20 nm source becomes 0.21 nm.
+  The three blue rays (from the centre of the source) must meet on the axis at each crossover and at the
+  specimen. The three red rays (from the edge of the source) must also meet each other at each crossover, at a
+  height that shrinks by that lens's magnification each time – the shrinking image of the source edge.
+
+What you should see
+  • A stronger C1 (more A-t, shorter f) moves crossover 1 up towards C1 and makes it smaller.
+  • If a lens is too weak (its f longer than the distance to its object), no real crossover forms; the page then
+    says "no real crossover" and the rays do not converge.
+
+Limitations
+  • Teaching sketch: thin lenses, no aberrations, invented column geometry, lateral scale exaggerated. The 0.21 nm
+    "geometric probe" is the shrunk source only; the real probe (Graph 8) is larger.
+
+Sources
+  Thin-lens optics: Reimer Ch. 2 [19]; focal lengths as Graph 3.
+
+
+=====================================================================
+GRAPH 5. BEAM-LIMITING APERTURE – DEPTH OF FIELD AND CURRENT
+=====================================================================
+
+What is plotted
+  Two log–log panels against aperture diameter (5–150 µm):
+  • Left: depth of field (µm).
+  • Right: current into a 5 nm probe (nA).
+  A dotted line marks the chosen aperture. Defaults: 30 µm hole, 15 mm above the sample, acceptable blur 10 nm,
+  Schottky FEG at 15 kV (brightness 1.5 × 10¹² A m⁻² sr⁻¹).
+
+How it is calculated
+  α = (diameter/2) / 15 mm (Eq. 5.1); depth of field = 10 nm / α (Eq. 5.3); current = (π²/4) B d² α² with
+  d = 5 nm (Eq. 5.2).
+
+Spot checks
+  Aperture Ø (µm)   5        10       30       50       100      150
+  α (mrad)          0.167    0.333    1.00     1.67     3.33     5.00
+  Depth of field    60       30       10       6        3        2      µm
+  Current           0.0026   0.010    0.093    0.26     1.03     2.31   nA
+
+What you should see
+  • Left panel: a straight line of slope −1 (doubling the hole halves the depth of field).
+  • Right panel: a straight line of slope +2 (doubling the hole gives four times the current).
+  • Both lines move with the sliders: a larger blur raises the left line; a different source or kV shifts the
+    right line up or down (current ∝ brightness ∝ kV).
+
+Limitations
+  • α = r/D ignores the lenses between aperture and specimen (Physics document, Section 5).
+  • The current is for a fixed 5 nm probe; at large apertures the aberrations would make a 5 nm probe impossible,
+    so the right-hand end of the line is an upper limit (Graph 8 includes the aberrations).
+
+Sources
+  Goldstein et al. Ch. 5 [8]; Reimer Ch. 2 [19]; brightness calibrated to the Apreo 2 datasheet [34], cf. [50].
+
+
+=====================================================================
+GRAPH 6. STIGMATOR – SIMULATED IMAGES
+=====================================================================
+
+What is plotted
+  Two images of the same synthetic test specimen ("gold particles on carbon", 192 × 192 pixels of 1.5 nm):
+  left, blurred by the ideal round 2 nm probe; right, blurred by the current astigmatic (elliptical) spot.
+  Defaults: ΔF = 1500 nm, φ = 30°, stigmators at 0, focus offset 0, α = 8 mrad.
+
+How it is calculated
+  Spot sizes along the two principal directions from Eqs. (6.1)–(6.4); each is turned into a Gaussian blur of that
+  full width at half maximum (σ = FWHM / 2.355), rotated to the astigmatism direction, and applied to the image
+  by FFT convolution.
+
+Spot checks
+  Default: residual ΔF = 1500 nm → at z = 0 the spot is round, 12.2 nm (circle of least confusion), so the right
+  image is evenly blurred, about 6× more than the left.
+  Move "Focus offset" to +750 nm: one direction is in focus (2 nm), the other 2 × 0.008 × 1500 = 24 nm → the image
+  smears in one direction. At −750 nm the smear turns by 90°.
+  Set Stigmator X = 750 and Y = 1299 (the "perfect correction" shown under the sliders): both images become
+  identical.
+
+What you should see
+  The classic test of astigmatism: directional smearing that rotates by 90° as you pass through focus, and
+  disappears when the stigmators are right.
+
+Limitations
+  • The specimen is invented, not a measured image. Treating each direction as a Gaussian is an approximation of
+    the real (more box-like) geometric spot.
+
+Sources
+  Williams & Carter Sec. 6.6 [31]; Reimer [19].
+
+
+=====================================================================
+GRAPH 7. SCAN COILS – RASTER PATTERN
+=====================================================================
+
+What is plotted
+  A schematic of eight scan lines (blue, left to right) joined by fly-back lines (red, dashed) from the end of one
+  line to the start of the next.
+
+How it is calculated
+  Not calculated – a drawing of the scanning order.
+
+What you should see
+  The beam writes each line in the same direction and returns quickly between lines, building the image row by
+  row from top to bottom.
+
+Limitations
+  Real scans have many more lines (e.g. 1024), and many SEMs blank the beam during fly-back.
+
+
+=====================================================================
+GRAPH 8. OBJECTIVE LENS – PROBE SIZE AGAINST CONVERGENCE ANGLE
+=====================================================================
+
+What is plotted
+  A log–log graph of diameter (nm, axis from 0.1 to 1000 nm) against convergence semi-angle α (0.3–63 mrad):
+  four dashed lines for the four contributions – source (Gaussian), diffraction, spherical aberration, chromatic
+  aberration – and a thick black line for the total FW50 probe. A red dotted line marks the best angle.
+  Defaults: Schottky FEG, 5 kV, 100 pA, C_s = 0.18 mm, C_c = 0.10 mm.
+
+How it is calculated
+  Eqs. (8.1)–(8.4) for the four terms at 300 angles, then the Barth–Kruit addition, Eq. (8.5):
+  d_p = √( [d_I^1.3 + (d_A⁴ + d_S⁴)^(1.3/4)]^(2/1.3) + d_C² ). The best angle is found by scanning 800 angles and
+  keeping the smallest d_p.
+
+Spot checks (nm)
+  α (mrad)    0.5      1        2        5        10       20       22.9     30       50
+  source      18.0     9.0      4.5      1.80     0.90     0.45     0.394    0.30     0.18
+  diffraction 18.7     9.34     4.67     1.87     0.934    0.467    0.409    0.311    0.187
+  spherical   ≈0       ≈0       0.0003   0.004    0.032    0.259    0.387    0.875    4.05
+  chromatic   0.002    0.005    0.010    0.024    0.048    0.095    0.109    0.143    0.238
+  total       31.3     15.6     7.82     3.13     1.56     0.797    0.748    1.05     4.11
+  Hand check at 1 mrad: [9.0^1.3 + 9.34^1.3]^(1/1.3) = (17.4 + 18.3)^0.769 = 15.6 nm ✓ (the spherical and
+  chromatic terms are negligible there).
+  Hand check of the spherical term at 50 mrad: 0.18 × 0.18 mm × 0.05³ = 4.05 nm ✓.
+
+What you should see
+  • The source and diffraction lines are parallel with slope −1 (both ∝ 1/α); spherical aberration has slope +3
+    and chromatic slope +1.
+  • The total follows the falling lines at small α and the spherical line at large α, with a minimum where they
+    meet – here 0.75 nm at 22.9 mrad.
+  • The total is smaller than the simple sum of the terms but larger than the largest one (FW50 addition).
+  • Try 1 kV: the chromatic line (∝ ΔE/E) rises and moves the optimum; try a higher current: the source line
+    rises and the optimum probe grows.
+
+Limitations
+  • The spherical-aberration line drops below the 0.1 nm axis limit at small α and is not visible there.
+  • C_s, C_c and brightness are effective values calibrated to datasheet resolution, not lens design values
+    (Physics document, Section 8).
+
+Sources
+  Barth & Kruit 1996 [32] via Hagen & Kruit [33]; calibration: Apreo 2 datasheet [34].
+
+
+=====================================================================
+GRAPH 9. IN-LENS DETECTORS – WHERE THE SE SIGNAL COMES FROM
+=====================================================================
+
+What is plotted
+  Fraction of the secondary-electron signal coming from within radius r of the beam (0 to 1), against r (nm,
+  log scale). Four curves:
+  • SE1 (probe-limited): SEs made by the incoming beam.
+  • SE2 (BSE exit area, Monte Carlo): SEs made by backscattered electrons as they leave.
+  • ETD signal (black): SE1 and SE2 mixed in the ratio 1 : βη.
+  • In-lens signal (red): the same, with SE2 suppressed 5× (an assumption).
+  Defaults: gold, 5 kV, probe 2 nm.
+
+How it is calculated
+  • SE1: cumulative Gaussian of the probe, F = 1 − exp(−r²/2σ²), σ = 2 nm / 2.355.
+  • SE2: the exit points of the backscattered electrons from a Monte Carlo run (1500 electrons, seed 5); the curve
+    is the fraction of exit radii below r.
+  • ETD = (SE1 + βη·SE2) / (1 + βη), with β = 2 and η from the same Monte Carlo (0.575) → βη = 1.15.
+  • In-lens = (SE1 + 0.2 βη·SE2) / (1 + 0.2 βη).
+
+Spot checks
+  r (nm)     0.5      1        2        5        8.9      20       50
+  SE1        0.159    0.500    0.938    1.000    1.000    1.000    1.000
+  SE2        0.016    0.042    0.086    0.249    0.499    0.896    1.000
+  ETD        0.083    0.255    0.482    0.598    0.732    0.944    1.000
+  In-lens    0.132    0.414    0.778    0.860    0.906    0.980    1.000
+  Hand check of SE1 at r = 1 nm: σ = 0.849 nm → 1 − exp(−1/(2 × 0.721)) = 0.500 ✓ (half the signal within the
+  half-width, as expected for a Gaussian FWHM).
+  The SE2 curve passes 0.5 at 8.9 nm – the "SE2 source radius r50" shown in the metrics.
+
+What you should see
+  • SE1 reaches 1 within a few nanometres; SE2 rises much more slowly, over the size of the BSE exit area.
+  • The ETD curve lies between them, nearer SE2 the larger η is (try aluminium vs gold).
+  • The in-lens curve rises faster than the ETD curve: more of its signal comes from close to the beam, which is
+    why in-lens images look sharper.
+  • Raising the kV pushes the SE2 curve to larger radii (the interaction volume grows).
+
+Limitations
+  • The 5× SE2 suppression for the in-lens detector is illustrative; the real factor depends on the lens field and
+    working distance, and is labelled as an assumption on the page.
+  • SE1 is taken as the probe profile only; the SE escape depth (about 1 nm in metals) is ignored.
+  • With 1500 electrons the SE2 curve has visible steps at large r; the largest exit radius here is 49.6 nm.
+
+Sources
+  Monte Carlo: Joy 1995 [1]; β ≈ 2–3: Seiler 1983 [11].
+
+
+=====================================================================
+GRAPH 10. IN-LENS DETECTORS – SE ENERGIES SPLIT BETWEEN T2 AND T3
+=====================================================================
+
+What is plotted
+  The secondary-electron energy spectrum dN/dE (0–30 eV, normalised to unit area). The part below the T3 cut-off
+  energy is shaded purple and labelled with its percentage ("→ T3"), the rest blue ("→ T2").
+  Defaults: work function φ = 4.5 eV, cut-off 2 eV.
+
+How it is calculated
+  Chung–Everhart spectrum, Eq. (9.3): dN/dE ∝ E / (E + φ)⁴, normalised numerically. The percentages come from its
+  closed-form cumulative fraction, Eq. (9.4): F(E) = E² (E + 3φ) / (E + φ)³.
+
+Spot checks (φ = 4.5 eV)
+  E (eV)       0.5      1        1.5      2        5        10       30
+  F(E)         0.028    0.087    0.156    0.226    0.539    0.771    0.953
+  → with the 2 eV cut-off: T3 23 %, T2 77 % (as labelled).
+  Peak of the curve at 1.51 eV = φ/3 ✓; area under the plotted curve = 1.000 ✓.
+  Hand check: F(2) = 4 × 15.5 / 6.5³ = 62 / 274.6 = 0.226 ✓.
+
+What you should see
+  • A sharp peak at a few eV and a long tail: half of all SEs have less than about 4.5 eV (F = 0.5 near E = φ).
+  • A larger work function moves the peak to higher energy (φ/3) and lowers the T3 share.
+
+Limitations
+  • The Chung–Everhart form describes metals; insulators and semiconductors have different spectra.
+  • The hard cut-off is a simplification of the real, gradual energy filtering in the column.
+
+Sources
+  Chung & Everhart 1974 [23]; detector roles: Thermo Fisher white paper [29].
+
+
+=====================================================================
+GRAPH 11. ETD – SECONDARY-ELECTRON ENERGY SPECTRUM
+=====================================================================
+
+What is plotted
+  dN/dE (normalised) against SE energy (0–50 eV), with a red dotted line at the peak, labelled "peak φ/3".
+  Default φ = 4.5 eV.
+
+How it is calculated
+  The same Chung–Everhart spectrum as Graph 10, over 0–50 eV.
+
+Spot checks
+  Peak at 1.51 eV (φ/3 = 1.50 eV ✓); peak height 0.143 per eV; 98.1 % of SEs lie below 50 eV (shown in the
+  metrics).
+
+What you should see
+  Almost all SEs have less than 50 eV – the usual definition of a secondary electron – and most less than 10 eV.
+  This is why a +200–300 V collector grid captures nearly all of them.
+
+Limitations
+  • The curve is normalised over the plotted 0–50 eV range, which holds 98 % of the true distribution, so its
+    height is about 2 % above the exactly normalised spectrum. This does not change the shape or the peak position.
+
+Sources
+  Chung & Everhart 1974 [23]; Everhart & Thornley 1960 [56].
+
+
+=====================================================================
+GRAPH 12. BSE DETECTOR – BACKSCATTERED-ELECTRON ENERGY SPECTRUM
+=====================================================================
+
+What is plotted
+  Histogram (40 bins) of the energies of the backscattered electrons from a Monte Carlo run, in keV, with a red
+  dashed line at the dead-layer threshold. Defaults: copper, 15 kV, 2000 electrons (seed 5), dead layer 1 keV.
+
+How it is calculated
+  The page runs the program's Monte Carlo (screened-Rutherford elastic scattering, Joy–Luo energy loss) and
+  records the energy of every electron that leaves through the surface.
+
+Spot checks
+  642 of 2000 electrons backscatter → η = 0.321. Energies from 0.54 to 14.97 keV; mean 10.5 keV (0.70 E₀); median
+  11.0 keV; the tallest bin is at about 12 keV (0.8 E₀). Fraction below the 1 keV threshold: 0.2 %.
+
+What you should see
+  • A broad peak at a high fraction of E₀ and a long tail to low energy: many BSEs leave after only a few
+    scattering events and lose little energy; others wander deeper and lose more.
+  • No electron above E₀ (15 keV).
+  • Heavier elements (try gold) give more BSEs and a peak closer to E₀; lighter ones (carbon) fewer BSEs and a
+    flatter spectrum.
+  • At low kV the dead-layer line sits inside the spectrum and a visible share of BSEs is lost.
+
+Limitations
+  • Statistical noise: about 640 counts in 40 bins; increase the electron number for a smoother histogram.
+  • Continuous energy loss: the lowest-energy part (below ~1–2 keV) is less reliable.
+  • η for copper (0.32) is slightly above measured values (≈ 0.30), within the model's stated accuracy.
+
+Sources
+  Joy 1995 [1]; Joy & Luo 1989 [5]; dead layer: Radzimski 1987 [43].
+
+
+=====================================================================
+GRAPH 13. SAMPLE – INTERACTION VOLUME (THREE PANELS) AND X-RAY DEPTH DISTRIBUTION
+=====================================================================
+
+What is plotted
+  Three panels from one Monte Carlo run (defaults: bulk Si, 15 kV, 2000 electrons, seed 1, Joy–Luo stopping,
+  Berger–Seltzer J; if you set up a coating or film in tab ②, that stack is used instead):
+  • Left – trajectories: the paths of 60 electrons projected on the x–z plane (x across, depth z downwards, nm).
+    Dashed lines mark layer boundaries.
+  • Middle – energy deposited: a map of log₁₀(energy deposited per cell) on an 80 × 80 grid; bright = more energy.
+  • Right – BSE energy spectrum: histogram of BSE energy divided by E₀.
+  Below: φ(z), the number of K-shell ionisations per electron per depth bin, for each element in the sample
+  (generated X-rays, no absorption).
+
+How it is calculated
+  Each electron is followed step by step: random step length s = −λ ln R (Eq. 12.3), elastic deflection with the
+  screened-Rutherford cross section, continuous energy loss along the step (Joy–Luo). Energy lost in each step is
+  added to the grid cell it falls in; electrons leaving the top surface are counted as BSEs; K-shell ionisations
+  are counted along the path with a Bethe-type cross section. The plot area is scaled to the depth that 99 % of
+  the electrons do not exceed.
+
+Spot checks (Si, 15 kV)
+  99 % depth 2.21 µm (sets the plot size); 95 % depth 2.02 µm; Kanaya–Okayama range 2.93 µm (metric).
+  η = 0.167; BSE energies: mean 0.64 E₀, median 0.65 E₀.
+  φ(z) for Si K: rises from the surface to a maximum at about 0.54 µm, then falls to zero by about 2.4 µm; the
+  surface value is about 0.55 of the maximum.
+
+What you should see
+  • Silicon (light): a deep, pear-shaped cloud with trajectories that spread widely before stopping. Try gold
+    (heavy): a shallow, rounder cloud about five times smaller (Kanaya–Okayama: 0.53 µm vs 2.93 µm), and many more trajectories returning to the
+    surface.
+  • The energy map is brightest just below the entry point and fades with depth and distance.
+  • The φ(z) curve starts above zero at the surface, peaks below it (electrons scatter sideways and travel
+    obliquely there), and ends before the electron range, because electrons below about 1.84 keV can no longer
+    ionise Si K.
+  • Raising E₀ makes everything larger roughly as E₀^1.67 (the Kanaya–Okayama power).
+
+Limitations
+  • Model limits as in the physics document: screened-Rutherford scattering over-predicts η by 5–12 % for
+    Z > 30; continuous energy loss is unreliable below 1–2 keV; flat, laterally infinite, amorphous layers.
+  • φ(z) is in raw counts per bin, not the normalised φ(ρz) of X-ray microanalysis (which divides by an isolated
+    thin layer), and ignores absorption on the way out.
+  • 60 trajectories are drawn for clarity; the statistics use all 2000 electrons.
+
+Sources
+  Joy 1995 [1]; Joy & Luo 1989 [5]; Kanaya & Okayama 1972 [2]; ionisation cross section: Goldstein et al. [8].
+
+
+=====================================================================
+GRAPH 14. VACUUM – UNSCATTERED BEAM AGAINST PRESSURE
+=====================================================================
+
+What is plotted
+  Percentage of the beam that crosses the gas without any collision, against chamber pressure (0.1–2000 Pa, log
+  scale), for four gas path lengths (0.5, 2, 5 and 10 mm). A dotted line marks the chosen pressure.
+  Defaults: 20 kV, nitrogen, 100 Pa, 2 mm.
+
+How it is calculated
+  m = σ_T p L / (k_B T) (Eq. 13.3), unscattered fraction e^(−m) (Eq. 13.4), with σ_T = 6.62 × 10⁻²² m² per N₂
+  molecule at 20 kV (twice the screened-Rutherford cross section of a nitrogen atom, the same as in the Monte Carlo)
+  and T = 293 K.
+
+Spot checks (unscattered %, 20 kV)
+  p (Pa)     0.1      1        10       100      300      1000     2000
+  0.5 mm     100      100      99.9     99.2     97.6     92.1     84.9
+  2 mm       100      100      99.7     96.8     90.6     72.1     51.9
+  5 mm       100      99.9     99.2     92.1     78.2     44.1     19.5
+  10 mm      100      99.8     98.4     84.9     61.2     19.5     3.8
+  Hand check at 100 Pa, 2 mm: m = 6.62×10⁻²² × 100 × 0.002 / (1.381×10⁻²³ × 293) = 0.033 → e^(−0.033) = 96.8 % ✓.
+  For 2 mm the beam is scattered once on average (m = 1, 37 % unscattered) at about 3 050 Pa.
+
+What you should see
+  • Flat at 100 % in high vacuum, then a fall-off that is exponential in p × L: doubling the path length has the
+    same effect as doubling the pressure (compare 5 mm at 1000 Pa with 10 mm at 500 Pa).
+  • A higher kV moves all curves to the right (σ_T falls with energy), which is why variable-pressure imaging
+    prefers high kV and short gas paths.
+
+Limitations
+  • Only elastic scattering is included; inelastic collisions add a little, so the true unscattered fraction is
+    somewhat lower, especially at high pressure.
+  • Assumes uniform gas over the whole path; in a real VP-SEM the pressure falls off above the
+    pressure-limiting aperture.
+
+Sources
+  Danilatos 1988 [22]; cross section as the Monte Carlo (Joy 1995 [1]); MASC 534 Lec 6–7 [28].
+
+
+=====================================================================
+CHANGES MADE TO THE APP WHILE PREPARING THIS DOCUMENT
+=====================================================================
+  1. Electron-gun graph: the Schottky curve now includes the barrier lowering at its extraction field (it did
+     not before, so it disagreed with the "Emission current density" number by a factor of about 2 300); the
+     selected source's curve uses the slider values; a dot marks the current setting on both the
+     Richardson–Dushman and the Fowler–Nordheim graph.
+
+Suggested but NOT yet changed (please decide):
+  a. Restrict each thermionic curve to its realistic operating range (or shade the unrealistic part).
+  b. Cold FEG: use the Murphy–Good (image-charge-corrected) field-emission equation.
+  c. ETD graph: normalise the spectrum over all energies rather than over the plotted 0–50 eV.
+  d. Vacuum graph: add inelastic scattering to σ_T.
+
+
+=====================================================================
+REFERENCES (numbering as in the README)
+=====================================================================
+ [1]  D. C. Joy, Monte Carlo Modeling for Electron Microscopy and Microanalysis (Oxford UP, 1995).
+ [2]  K. Kanaya and S. Okayama, J. Phys. D 5, 43 (1972). https://doi.org/10.1088/0022-3727/5/1/308
+ [5]  D. C. Joy and S. Luo, Scanning 11, 176 (1989). https://doi.org/10.1002/sca.4950110404
+ [8]  J. I. Goldstein et al., Scanning Electron Microscopy and X-Ray Microanalysis, 4th ed. (Springer, 2018).
+      https://doi.org/10.1007/978-1-4939-6676-9
+ [11] H. Seiler, J. Appl. Phys. 54, R1 (1983). https://doi.org/10.1063/1.332840
+ [19] L. Reimer, Scanning Electron Microscopy, 2nd ed. (Springer, 1998). https://doi.org/10.1007/978-3-540-38967-5
+ [20] P. W. Hawkes and E. Kasper, Principles of Electron Optics, Vol. 1 (Academic Press, 1989).
+ [22] G. D. Danilatos, Adv. Electron. Electron Phys. 71, 109–250 (1988).
+ [23] M. S. Chung and T. E. Everhart, J. Appl. Phys. 45, 707 (1974). https://doi.org/10.1063/1.1663306
+ [28] Y.-T. Shao, MASC 534 lecture notes, Lec 1–22 (USC, Fall 2026).
+ [29] Thermo Fisher Scientific, Apreo Trinity Detection System, white paper WP0014.
+      https://assets.thermofisher.com/TFS-Assets/MSD/Reference-Materials/apreo-trinity-detection-system-materials-science-white-paper-wp0014.pdf
+ [31] D. B. Williams and C. B. Carter, Transmission Electron Microscopy, 2nd ed. (Springer, 2009).
+      https://doi.org/10.1007/978-0-387-76501-3
+ [32] J. E. Barth and P. Kruit, Optik 101, 101 (1996).
+ [33] C. W. Hagen and P. Kruit, J. Vac. Sci. Technol. B 27, 2654 (2009). https://doi.org/10.1116/1.3237132
+ [34] Thermo Fisher Scientific, Apreo 2 / Apreo ChemiSEM datasheet DS0508.
+ [43] Z. J. Radzimski, Scanning Microscopy 1(3), article 11 (1987). https://core.ac.uk/download/395018777.pdf
+ [46] S. Dushman, Phys. Rev. 21, 623 (1923). https://doi.org/10.1103/PhysRev.21.623
+ [47] R. H. Fowler and L. Nordheim, Proc. R. Soc. Lond. A 119, 173 (1928). https://doi.org/10.1098/rspa.1928.0091
+ [48] W. Glaser, Z. Phys. 117, 285 (1941). https://doi.org/10.1007/BF01676330
+ [50] A. H. V. van Veen, C. W. Hagen, J. E. Barth and P. Kruit, J. Vac. Sci. Technol. B 19, 2038 (2001).
+      https://doi.org/10.1116/1.1409390
+ [51] L. W. Swanson and G. A. Schwind, "Review of field electron source use in electron microscopes,"
+      Microsc. Microanal. (2005).
+      https://www.cambridge.org/core/services/aop-cambridge-core/content/view/9032BBF1DAB02A573A3CF92260FF331C/S1431927605503854a.pdf/review_of_field_electron_source_use_in_electron_microscopes.pdf
+ [56] T. E. Everhart and R. F. M. Thornley, J. Sci. Instrum. 37, 246 (1960).
+      https://authors.library.caltech.edu/records/k4rkv-rk824/preview/EVEjsi60.pdf

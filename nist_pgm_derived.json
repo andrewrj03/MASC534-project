@@ -1,0 +1,206 @@
+{
+ "names": {
+  "0": "orthopyroxene",
+  "1": "epoxy (C, O, Cl)",
+  "2": "chromite",
+  "3": "Fe-Ti oxide (mixed)",
+  "4": "plagioclase",
+  "5": "carbon (no O, Cl)",
+  "6": "mixed / boundary"
+ },
+ "core_pixels": {
+  "0": 5445,
+  "1": 75479,
+  "2": 7718,
+  "3": 178,
+  "4": 2177,
+  "5": 42857,
+  "6": 26
+ },
+ "area_fraction": {
+  "0": 0.046184539794921875,
+  "1": 0.495452880859375,
+  "2": 0.07320785522460938,
+  "3": 0.05739593505859375,
+  "4": 0.0179290771484375,
+  "5": 0.2712059020996094,
+  "6": 0.038623809814453125
+ },
+ "noise": {
+  "epoxy C K": [
+   {
+    "bin": 1,
+    "pairs": 48949,
+    "mean": 225.6068115234375,
+    "local_var_over_mean": 1.1833301782608032,
+    "rel_sd": 0.0724230632185936,
+    "poisson": 0.06657695025205612
+   },
+   {
+    "bin": 2,
+    "pairs": 8259,
+    "mean": 900.9314575195312,
+    "local_var_over_mean": 1.4538567066192627,
+    "rel_sd": 0.04017120972275734,
+    "poisson": 0.033316098153591156
+   },
+   {
+    "bin": 4,
+    "pairs": 925,
+    "mean": 3591.659912109375,
+    "local_var_over_mean": 1.9697437286376953,
+    "rel_sd": 0.023418400436639786,
+    "poisson": 0.016686005517840385
+   }
+  ],
+  "chromite Cr K": [
+   {
+    "bin": 1,
+    "pairs": 3383,
+    "mean": 272.654296875,
+    "local_var_over_mean": 1.0956566333770752,
+    "rel_sd": 0.06339150667190552,
+    "poisson": 0.06056110933423042
+   },
+   {
+    "bin": 2,
+    "pairs": 381,
+    "mean": 1090.4619140625,
+    "local_var_over_mean": 1.2193764448165894,
+    "rel_sd": 0.03343980014324188,
+    "poisson": 0.03028270974755287
+   }
+  ],
+  "orthopyroxene Si K": [
+   {
+    "bin": 1,
+    "pairs": 2802,
+    "mean": 404.1081237792969,
+    "local_var_over_mean": 1.9785488843917847,
+    "rel_sd": 0.06997205317020416,
+    "poisson": 0.04974520578980446
+   },
+   {
+    "bin": 2,
+    "pairs": 399,
+    "mean": 1624.1165771484375,
+    "local_var_over_mean": 6.471508979797363,
+    "rel_sd": 0.06312395632266998,
+    "poisson": 0.024813691154122353
+   }
+  ],
+  "plagioclase Ca K": [
+   {
+    "bin": 1,
+    "pairs": 1100,
+    "mean": 157.8931884765625,
+    "local_var_over_mean": 5.3045477867126465,
+    "rel_sd": 0.18329155445098877,
+    "poisson": 0.07958263158798218
+   },
+   {
+    "bin": 2,
+    "pairs": 143,
+    "mean": 633.2342529296875,
+    "local_var_over_mean": 20.844573974609375,
+    "rel_sd": 0.18143217265605927,
+    "poisson": 0.039739079773426056
+   }
+  ]
+ },
+ "rare": {
+  "S": {
+   "pixels": 38,
+   "clusters": 24,
+   "expected_false": 0.26
+  },
+  "Ni": {
+   "pixels": 15,
+   "clusters": 12,
+   "expected_false": 0.26
+  },
+  "Pt_M": {
+   "pixels": 17,
+   "clusters": 10,
+   "expected_false": 0.26
+  },
+  "Pt_L": {
+   "pixels": 5,
+   "clusters": 5,
+   "expected_false": 0.26
+  },
+  "Cu": {
+   "pixels": 3,
+   "clusters": 3,
+   "expected_false": 0.26
+  },
+  "Pd": {
+   "pixels": 5,
+   "clusters": 5,
+   "expected_false": 0.26
+  },
+  "Ru": {
+   "pixels": 11,
+   "clusters": 11,
+   "expected_false": 0.26
+  },
+  "Rh": {
+   "pixels": 8,
+   "clusters": 7,
+   "expected_false": 0.26
+  },
+  "Os_L": {
+   "pixels": 4,
+   "clusters": 4,
+   "expected_false": 0.26
+  },
+  "Ir_L": {
+   "pixels": 1,
+   "clusters": 1,
+   "expected_false": 0.26
+  },
+  "As": {
+   "pixels": 1,
+   "clusters": 1,
+   "expected_false": 0.26
+  }
+ },
+ "pt_grains": [
+  {
+   "pixel": [
+    401,
+    301
+   ],
+   "Pt_M": 45.625,
+   "Pt_L": 14.5625,
+   "S": 79.5999984741211,
+   "Ni": 13.0,
+   "Fe": 26.28571319580078,
+   "Cr": 20.75
+  }
+ ],
+ "pt_background": {
+  "chromite": {
+   "Pt_M": 13.75,
+   "Pt_L": 3.5625
+  },
+  "orthopyroxene": {
+   "Pt_M": 8.25,
+   "Pt_L": 2.375
+  },
+  "plagioclase": {
+   "Pt_M": 9.625,
+   "Pt_L": 2.375
+  },
+  "epoxy": {
+   "Pt_M": 6.875,
+   "Pt_L": 1.1875
+  }
+ },
+ "edge": {
+  "width_px": 0.6761499890996294,
+  "perimeter": 9174,
+  "Cr_level": 246.0
+ },
+ "total_counts": 211862419.0
+}

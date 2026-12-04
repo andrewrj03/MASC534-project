@@ -1,0 +1,231 @@
+{
+ "n_images": 774,
+ "n_matched_groups": 775,
+ "best_kV_share": {
+  "BSE | eutectic carbide / matrix": {
+   "5.0": 0.05,
+   "10.0": 0.08,
+   "20.0": 0.87
+  },
+  "BSE | matrix / matrix": {
+   "5.0": 0.47,
+   "10.0": 0.17,
+   "20.0": 0.36
+  },
+  "BSE | secondary carbide / matrix": {
+   "5.0": 0.09,
+   "10.0": 0.11,
+   "20.0": 0.8
+  },
+  "InLens | eutectic carbide / matrix": {
+   "5.0": 0.73,
+   "10.0": 0.16,
+   "20.0": 0.11
+  },
+  "InLens | matrix / matrix": {
+   "5.0": 0.68,
+   "10.0": 0.21,
+   "20.0": 0.11
+  },
+  "InLens | secondary carbide / matrix": {
+   "5.0": 0.67,
+   "10.0": 0.3,
+   "20.0": 0.03
+  },
+  "SE | eutectic carbide / matrix": {
+   "5.0": 0.53,
+   "10.0": 0.26,
+   "20.0": 0.21
+  },
+  "SE | matrix / matrix": {
+   "5.0": 0.4,
+   "10.0": 0.32,
+   "20.0": 0.28
+  },
+  "SE | secondary carbide / matrix": {
+   "5.0": 0.62,
+   "10.0": 0.32,
+   "20.0": 0.05
+  }
+ },
+ "bse_fits": {
+  "Helios G4 PFIB CXe": {
+   "E_th_keV": 3.3499999999999996,
+   "K_keV2": 0.03548133892335755,
+   "model": [
+    2.220311681460819,
+    2.300843448067055
+   ],
+   "meas": [
+    2.299417245900065,
+    2.290358395038661
+   ],
+   "stored": {
+    "E_th_keV": 3.35,
+    "K_keV2": 0.0355
+   }
+  },
+  "Helios NanoLab": {
+   "E_th_keV": 2.05,
+   "K_keV2": 44.668359215096345,
+   "model": [
+    2.986644373985997,
+    4.574777128514174
+   ],
+   "meas": [
+    2.989379484466459,
+    4.569551820107927
+   ],
+   "stored": {
+    "E_th_keV": 2.05,
+    "K_keV2": 44.7
+   }
+  },
+  "VEGA3 XMH": {
+   "E_th_keV": 2.4,
+   "K_keV2": 56.23413251903491,
+   "model": [
+    3.8686679739842043,
+    6.5011418128213405
+   ],
+   "meas": [
+    3.8954287803368373,
+    6.497816885520844
+   ],
+   "stored": {
+    "E_th_keV": 2.4,
+    "K_keV2": 56.2
+   }
+  },
+  "Zeiss Gemini": {
+   "E_th_keV": 2.9499999999999997,
+   "K_keV2": 1000.0,
+   "model": [
+    8.173862271911538,
+    22.15072823474795
+   ],
+   "meas": [
+    5.53397402318684,
+    31.16097312344267
+   ],
+   "stored": {
+    "E_th_keV": 2.95,
+    "K_keV2": 1000.0
+   }
+  },
+  "ALL": {
+   "E_th_keV": 2.05,
+   "K_keV2": 223.87211385683423,
+   "model": [
+    3.4507957750789315,
+    7.153665234075146
+   ],
+   "meas": [
+    3.4672396397671066,
+    7.218972132256667
+   ],
+   "stored": {
+    "E_th_keV": 2.05,
+    "K_keV2": 224
+   }
+  }
+ },
+ "bse_split_half": {
+  "fit Nital -> predict Vilella": {
+   "pred": [
+    3.5584607404983113,
+    6.946801479395801
+   ],
+   "meas": [
+    3.254371773927891,
+    7.614138251347356
+   ]
+  },
+  "fit Vilella -> predict Nital": {
+   "pred": [
+    3.2536141287180502,
+    7.548462641541436
+   ],
+   "meas": [
+    3.5749701358901307,
+    6.86735449999442
+   ]
+  }
+ },
+ "bse_secondary_carbides": {
+  "meas": [
+   4.313354732608827,
+   7.062457988576124
+  ],
+  "pred": [
+   3.4508808900833285,
+   7.154426604238651
+  ]
+ },
+ "se_inlens_vs_model": {
+  "SE": {
+   "meas": [
+    0.8436808477357793,
+    0.6176668341536917
+   ],
+   "model": [
+    0.7798991928021765,
+    0.5974559510934129
+   ]
+  },
+  "InLens": {
+   "meas": [
+    0.6879894497936883,
+    0.44180217490454576
+   ],
+   "model": [
+    0.7798991928021766,
+    0.5974559510934128
+   ]
+  }
+ },
+ "recommendation_500nm": {
+  "Ideal (no dead layer, no amplifier noise) | operator": {
+   "kV": 15.0,
+   "detector": "Chamber BSE",
+   "I_nA": 3.2,
+   "dwell_us": 1.0,
+   "cnr": 13.066159923855675
+  },
+  "Ideal (no dead layer, no amplifier noise) | topsis": {
+   "kV": 7.0,
+   "detector": "Chamber BSE",
+   "I_nA": 3.2,
+   "dwell_us": 1.0,
+   "cnr": 12.537065749064991
+  },
+  "Thermo Fisher Helios G4 PFIB (CBS) | operator": {
+   "kV": 15.0,
+   "detector": "Chamber BSE",
+   "I_nA": 3.2,
+   "dwell_us": 1.0,
+   "cnr": 13.063793991737239
+  },
+  "Thermo Fisher Helios G4 PFIB (CBS) | topsis": {
+   "kV": 7.0,
+   "detector": "Chamber BSE",
+   "I_nA": 3.2,
+   "dwell_us": 1.0,
+   "cnr": 12.48657508360954
+  },
+  "Average of the four instruments | operator": {
+   "kV": 15.0,
+   "detector": "Chamber BSE",
+   "I_nA": 6.4,
+   "dwell_us": 1.0,
+   "cnr": 13.723889950259043
+  },
+  "Average of the four instruments | topsis": {
+   "kV": 10.0,
+   "detector": "Chamber BSE",
+   "I_nA": 6.4,
+   "dwell_us": 3.0,
+   "cnr": 17.046811147880824
+  }
+ }
+}

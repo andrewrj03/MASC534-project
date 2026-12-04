@@ -1,0 +1,134 @@
+{
+ "n_pairs": 230,
+ "n_locations": 23,
+ "true_defocus_um": [
+  -19.9,
+  20.0
+ ],
+ "true_stig_offset_units_max": 0.68,
+ "baseline": {
+  "defocus_um_median": 11.03,
+  "stig_units_median": 0.38
+ },
+ "phys": {
+  "ok_rate": 1.0,
+  "defocus_um_median": 0.94,
+  "defocus_um_p90": 3.86,
+  "defocus_bias_um": -0.58,
+  "defocus_slope": 1.048,
+  "within_2um": 0.691,
+  "within_5um": 0.961,
+  "sign_wrong_|z|>3um": 0.0,
+  "stig_units_median": 0.22,
+  "stig_units_p90": 0.8,
+  "stig_improved_frac": 0.661,
+  "by_abs_defocus": {
+   "0-5 um": {
+    "n": 55,
+    "defocus_um": 0.49,
+    "stig_units": 0.14
+   },
+   "5-10 um": {
+    "n": 49,
+    "defocus_um": 0.59,
+    "stig_units": 0.17
+   },
+   "10-15 um": {
+    "n": 62,
+    "defocus_um": 1.49,
+    "stig_units": 0.27
+   },
+   "15-21 um": {
+    "n": 64,
+    "defocus_um": 3.05,
+    "stig_units": 0.62
+   }
+  },
+  "by_location_defocus_um": {
+   "0": 2.3,
+   "1": 2.34,
+   "2": 0.43,
+   "3": 0.81,
+   "4": 0.78,
+   "5": 1.12,
+   "6": 1.56,
+   "7": 1.82,
+   "8": 1.03,
+   "9": 0.79,
+   "10": 0.74,
+   "11": 2.07,
+   "12": 2.68,
+   "13": 0.32,
+   "14": 2.22,
+   "15": 1.06,
+   "16": 1.03,
+   "17": 0.48,
+   "18": 0.34,
+   "19": 0.94,
+   "20": 1.03,
+   "21": 0.81,
+   "22": 1.13
+  }
+ },
+ "hyb": {
+  "ok_rate": 1.0,
+  "defocus_um_median": 1.0,
+  "defocus_um_p90": 3.29,
+  "defocus_bias_um": -0.76,
+  "defocus_slope": 1.01,
+  "within_2um": 0.739,
+  "within_5um": 0.952,
+  "sign_wrong_|z|>3um": 0.0,
+  "stig_units_median": 0.21,
+  "stig_units_p90": 0.84,
+  "stig_improved_frac": 0.696,
+  "by_abs_defocus": {
+   "0-5 um": {
+    "n": 55,
+    "defocus_um": 0.73,
+    "stig_units": 0.12
+   },
+   "5-10 um": {
+    "n": 49,
+    "defocus_um": 0.62,
+    "stig_units": 0.16
+   },
+   "10-15 um": {
+    "n": 62,
+    "defocus_um": 1.23,
+    "stig_units": 0.26
+   },
+   "15-21 um": {
+    "n": 64,
+    "defocus_um": 2.64,
+    "stig_units": 0.53
+   }
+  },
+  "by_location_defocus_um": {
+   "0": 2.38,
+   "1": 1.59,
+   "2": 0.59,
+   "3": 0.74,
+   "4": 1.14,
+   "5": 1.35,
+   "6": 1.21,
+   "7": 1.39,
+   "8": 0.71,
+   "9": 0.66,
+   "10": 0.9,
+   "11": 1.85,
+   "12": 1.88,
+   "13": 0.57,
+   "14": 1.85,
+   "15": 1.3,
+   "16": 0.55,
+   "17": 0.73,
+   "18": 0.76,
+   "19": 0.94,
+   "20": 1.28,
+   "21": 1.06,
+   "22": 1.1
+  }
+ },
+ "note": "Calibration frozen from the 17 DeepFocus training locations; applied unchanged to the 23 train_valid locations. Training stigmator offsets were 0.5-6.8 units, validation <= 0.5 units."
+}

@@ -1,0 +1,8 @@
+# Measured backscatter coefficients for validation (normal incidence, bulk targets).
+# TEAM TODO: transcribe values from primary sources, e.g. D. C. Joy, "A Database of Electron-Solid
+# Interactions" (rev. 04-02, 2004), which compiles Bishop (1966), Heinrich (1966), Hunger & Kuchler (1979), etc.
+# Akbari et al. (2023) ASCII files can be appended with semtwin.experimental.load_akbari_ascii(path, Z).
+# Measured values here automatically drive the planner contrast, the simulated images and Fig. 2.
+# One row per measurement; lines beginning with '#' are ignored. Example format (NOT real data):
+# 29,Cu,20,0.000,Heinrich 1966
+Z,element,E0_keV,eta,source

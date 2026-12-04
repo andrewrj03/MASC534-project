@@ -1,0 +1,60 @@
+{
+ "size": [
+  1800,
+  2160
+ ],
+ "hotspots": {
+  "Electron gun": [
+   840,
+   200
+  ],
+  "Anode (accelerator)": [
+   790,
+   346
+  ],
+  "Condenser lens 1": [
+   683,
+   580
+  ],
+  "Condenser lens 2": [
+   695,
+   780
+  ],
+  "Beam-limiting aperture": [
+   770,
+   908
+  ],
+  "Stigmator": [
+   790,
+   1010
+  ],
+  "Scan coils": [
+   820,
+   1144
+  ],
+  "Objective lens": [
+   650,
+   1336
+  ],
+  "In-lens detectors (T1/T2/T3)": [
+   956,
+   1298
+  ],
+  "ETD (Everhart\u2013Thornley)": [
+   438,
+   1664
+  ],
+  "BSE detector": [
+   1040,
+   1494
+  ],
+  "Sample & stage": [
+   780,
+   1900
+  ],
+  "Vacuum system": [
+   1400,
+   2026
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+sample,material_in_semtwin,table1_kV,best_kV_low,best_kV_high,best_spot,text_section_kV,notes
+Aluminum,Al,5,5,5,3-5,10-12.5,"Table 1 and abstract give 5 kV; Results 3.1 and Discussion give 10-12.5 kV (paper is internally inconsistent); 15 kV + largest spot blurred"
+Brass,Brass (Cu-37Zn),5,5,5,3-4,5,"Best at 5 kV, spot 3-4; worst at 15 kV and spot 7"
+Copper,Cu,10-12.5,10,12.5,4-5,10-15,"5 kV gave reduced contrast; 10/12.5/15 kV with spot 4-5 most informative"
+Silver,Ag,15,15,15,3-5,15,"5 kV blurred and noisy at all spot sizes; 15 kV best"
+Tin,Sn,10,10,10,3-5,10,"Weak dependence on kV and spot at x1000; spot 7 degrades at x15000"
