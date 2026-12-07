@@ -5,6 +5,8 @@ MASC 534: Materials Characterization
 Authors: 
 
 ## Abstract
+Selecting scanning electron microscope (SEM) operating conditions is typically done via trial and error, although the outcome is set by well-understood electron-solid physics. 
+
 
 ## Introduction
 
