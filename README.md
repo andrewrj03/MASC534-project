@@ -10,6 +10,8 @@ Scanning electron microscope (SEM) images and x-ray spectra follow from well-und
 
 ## Introduction
 
+Scanning electron microscope imaging...
+
 ## Methods
 
 ## Results
