@@ -11,9 +11,17 @@ Scanning electron microscope (SEM) images and x-ray spectra follow from well-und
 
 ## Introduction
 
+### A. Physical Background
+
 In a scanning electron microscope a focused beam of electrons enters the sample, scatters elastically off screened nuclei and loses energy to the electrons solid. Images result
 
 ## Methods
+
+### A. Product Description 
+
+### B. Instructions
+
+
 
 ## Results
 
