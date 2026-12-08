@@ -5,18 +5,25 @@ MASC 534: Materials Characterization
 Authors: 
 
 ## Abstract
-Scanning electron microscope (SEM) images and x-ray spectra follow from well-understood electron-solid physics, yet the operating conditions that produce them are usually chosen by tral and error.
+
+Scanning electron microscope (SEM) images and x-ray spectra follow from well-understood electron-solid physics, yet the operating conditions that produce them are usually chosen by trial and error. 
 
 
 ## Introduction
 
-Scanning electron microscope imaging...
+In a scanning electron microscope a focused beam of electrons enters the sample, scatters elastically off screened nuclei and loses energy to the electrons solid. Images result
 
 ## Methods
 
 ## Results
 
+- explain the physics
+
+
 ## Discussion
+
+- limitation, immersion mode
+- future 
 
 ## References
 
