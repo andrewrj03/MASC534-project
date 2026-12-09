@@ -19,6 +19,15 @@ In a scanning electron microscope a focused beam of electrons enters the sample,
 
 ### A. Product Description 
 
+**TABLE II.** Inputs and outputs of the four tabs.
+
+| Tab | Inputs | Outputs |
+|---|---|---|
+| ① SEM column | one of 13 components | equations and live model of each; interaction-volume simulator; focus reading from two images |
+| ② Experiment setup | sample, film stack, feature size, conductivity, coating, goal, source, detectors | charging, coating, and magnetic checks; EDS minimum kV |
+| ③ Imaging plan | setup from ②; user's own settings | detector, kV, current, dwell, frames, EDS live time and detection limits; simulated images |
+| ④ Validation | material, beam energy | validation figures, uncertainty budget |
+
 ### B. Instructions
 
 
