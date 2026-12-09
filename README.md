@@ -30,7 +30,15 @@ In a scanning electron microscope a focused beam of electrons enters the sample,
 
 ### B. Instructions
 
-
+```bash
+git clone https://github.com/<org>/USC-MASC534-FA26-SEMTwin.git
+cd USC-MASC534-FA26-SEMTwin
+python -m venv .venv                        # use python3 on macOS/Linux if python is not found
+source .venv/bin/activate                   # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt   # Python ≥ 3.10; no GPU or compiled code needed
+streamlit run app/streamlit_app.py          # opens the app at http://localhost:8501
+pytest -q                                   # optional: runs the 142 unit and physics tests
+```
 
 ## Results
 
